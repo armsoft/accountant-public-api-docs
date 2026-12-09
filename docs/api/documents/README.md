@@ -24,6 +24,7 @@ Document endpoints create and maintain accounting documents in the ArmSoft SME A
 - [Non-cash Prepayment](https://online.armsoft.am/acc7/rest_api_noncashprepayment.htm)
 - [Return From Customer](https://online.armsoft.am/acc7/rest_api_returnfromcustomer.htm)
 - [Return To Supplier](https://online.armsoft.am/acc7/rest_api_returntosupplier.htm)
+- [Generate / Delete Transactions](https://online.armsoft.am/acc7/rest_api_documents.htm)
 
 ## Endpoints
 
@@ -45,6 +46,7 @@ Document endpoints create and maintain accounting documents in the ArmSoft SME A
 - [Non-cash Prepayment](noncashprepayment.md)
 - [Return From Customer](returnfromcustomer.md)
 - [Return To Supplier](returntosupplier.md)
+- [Generate / Delete Transactions](transactions.md)
 
 ## Overview
 
@@ -83,6 +85,16 @@ Every document type exposes the same four operations:
 `isn` is the internal serial number (a UUID) assigned when the document is created; it is the
 identifier used by every subsequent call. `state` reports the document state as maintained by
 the Accountant system.
+
+## Transactions
+
+Two more calls work on existing documents of any type, addressed by ISN. See
+[Generate / Delete Transactions](transactions.md).
+
+| Method | Route | Description |
+|--------|-------|-------------|
+| POST | `/documents/generatetransactions` | Generate the system transactions of the documents |
+| POST | `/documents/deletetransactions` | Delete the transactions of the documents |
 
 ## Base Path
 

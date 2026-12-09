@@ -64,6 +64,8 @@ tags:
     description: Return from customer document endpoints
   - name: ReturnToSupplier
     description: Return to supplier document endpoints
+  - name: DocumentTransactions
+    description: Generate or delete the transactions of existing documents
   - name: Journals
     description: Document journal endpoints
   - name: Reports
@@ -208,6 +210,11 @@ paths:
     $ref: ./paths/documents/returntosupplier.yaml#/~1documents~1returntosupplier
   /documents/returntosupplier/{isn}:
     $ref: ./paths/documents/returntosupplier_{isn}.yaml#/~1documents~1returntosupplier~1{isn}
+  # Documents - Transactions
+  /documents/generatetransactions:
+    $ref: ./paths/documents/transactions.yaml#/~1documents~1generatetransactions
+  /documents/deletetransactions:
+    $ref: ./paths/documents/transactions.yaml#/~1documents~1deletetransactions
   # Journals
   /journals/alldocuments:
     $ref: ./paths/journals/alldocuments.yaml#/~1journals~1alldocuments
@@ -269,6 +276,11 @@ paths:
     $ref: ./paths/reports/fixedassetscard.yaml#/~1reports~1fixedassetscard
   /reports/fixedassetscard/nextpage:
     $ref: ./paths/reports/fixedassetscard.yaml#/~1reports~1fixedassetscard~1nextpage
+  # Reports - Accrued Vacation Days Calculation
+  /reports/accruedvacationdayscalculation:
+    $ref: ./paths/reports/accruedvacationdayscalculation.yaml#/~1reports~1accruedvacationdayscalculation
+  /reports/accruedvacationdayscalculation/nextpage:
+    $ref: ./paths/reports/accruedvacationdayscalculation.yaml#/~1reports~1accruedvacationdayscalculation~1nextpage
   # System
   /api/Version:
     $ref: ./paths/version.yaml#/~1api~1Version
@@ -397,6 +409,13 @@ components:
       $ref: ./components/schemas/documents/ReturnToSupplier.yaml
     ReturnToSupplierSpecificationRow:
       $ref: ./components/schemas/documents/ReturnToSupplierSpecificationRow.yaml
+    # Documents - Transactions
+    DocumentTransactionsRequest:
+      $ref: ./components/schemas/documents/DocumentTransactionsRequest.yaml
+    DocumentTransactionsResponse:
+      $ref: ./components/schemas/documents/DocumentTransactionsResponse.yaml
+    DocumentTransactionError:
+      $ref: ./components/schemas/documents/DocumentTransactionError.yaml
     # Journals
     AllDocumentsJournalParam:
       $ref: ./components/schemas/journals/AllDocumentsJournalParam.yaml
@@ -486,6 +505,13 @@ components:
       $ref: ./components/schemas/reports/FixedAssetsCardDataRow.yaml
     FixedAssetsCardDataRowApiResponse:
       $ref: ./components/schemas/reports/FixedAssetsCardDataRowApiResponse.yaml
+    # Reports - Accrued Vacation Days Calculation
+    AccruedVacationDaysCalculationParam:
+      $ref: ./components/schemas/reports/AccruedVacationDaysCalculationParam.yaml
+    AccruedVacationDaysCalculationDataRow:
+      $ref: ./components/schemas/reports/AccruedVacationDaysCalculationDataRow.yaml
+    AccruedVacationDaysCalculationDataRowApiResponse:
+      $ref: ./components/schemas/reports/AccruedVacationDaysCalculationDataRowApiResponse.yaml
 
   responses:
     BadRequest:

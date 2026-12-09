@@ -1,0 +1,36 @@
+/documents/generatetransactions:
+  post:
+    tags: [DocumentTransactions]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/documents/DocumentTransactionsRequest.yaml"
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: "../../components/schemas/documents/DocumentTransactionsResponse.yaml"
+      '401':
+        $ref: "../../components/responses/Unauthorized.yaml"
+/documents/deletetransactions:
+  post:
+    tags: [DocumentTransactions]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/documents/DocumentTransactionsRequest.yaml"
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: "../../components/schemas/documents/DocumentTransactionsResponse.yaml"
+      '401':
+        $ref: "../../components/responses/Unauthorized.yaml"

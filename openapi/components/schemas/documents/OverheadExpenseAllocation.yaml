@@ -60,7 +60,7 @@ properties:
     nullable: true
   taxExportType:
     type: string
-    description: "hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки"
+    description: "hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки"
     nullable: true
   purchaseDocumentNumber:
     type: string
@@ -77,7 +77,7 @@ properties:
     nullable: true
   overheadExpenseType:
     type: string
-    description: "hy-AM: Հավելյալ ծախսի ձեռք բերման տեսակ | en-US: Overhead expenses obtaining type | ru-RU: Вид приобретения дополнительного расхода"
+    description: "hy-AM: Հավելյալ ծախսի ձեռքբերման տեսակ | en-US: Overhead expenses obtaining type | ru-RU: Вид приобретения дополнительного расхода"
     nullable: true
   vatCalculationType:
     type: string

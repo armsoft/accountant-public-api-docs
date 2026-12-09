@@ -69,7 +69,7 @@ properties:
     nullable: true
   baseSubmissionDate:
     type: string
-    description: "hy-AM: Հիմք դուրս գրման ա/թ | en-US: Base submission date | ru-RU: Основание дата выписки"
+    description: "hy-AM: Հիմք դուրսգրման ա/թ | en-US: Base submission date | ru-RU: Основание дата выписки"
     format: date
     nullable: true
   vatCalculationType:

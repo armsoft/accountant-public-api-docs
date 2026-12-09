@@ -135,6 +135,7 @@ API keys with restricted permissions are limited to the following endpoints:
 | POST | `/reports/storageinputordersandreceivedservices` | Storage input orders and received services report |
 | POST | `/reports/calculateddata` | Calculated data (wages) report |
 | POST | `/reports/salesjournal` | Sales journal report |
+| POST | `/reports/accruedvacationdayscalculation` | Accrued vacation days calculation report |
 
 Every report in the table above also allows its matching `/nextpage` call.
 

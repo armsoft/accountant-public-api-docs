@@ -15,6 +15,7 @@
 - [`calculateddata.cs`](calculateddata.cs) / [`calculateddata-nextpage.cs`](calculateddata-nextpage.cs) — Calculated Data
 - [`salesjournal.cs`](salesjournal.cs) / [`salesjournal-nextpage.cs`](salesjournal-nextpage.cs) — Sales Journal
 - [`fixedassetscard.cs`](fixedassetscard.cs) / [`fixedassetscard-nextpage.cs`](fixedassetscard-nextpage.cs) — Fixed Assets Card
+- [`accruedvacationdayscalculation.cs`](accruedvacationdayscalculation.cs) / [`accruedvacationdayscalculation-nextpage.cs`](accruedvacationdayscalculation-nextpage.cs) — Accrued Vacation Days Calculation
 
 `QueryAllAsync` walks the pages for you; `QueryAsync` / `NextPageAsync` give you manual control.
 

@@ -14,9 +14,9 @@ Official documentation for the ArmSoft Accountant Public API.
 The ArmSoft Accountant Public API provides programmatic access to:
 
 - **Directories**: Partners, materials, services, employees, storages and materials groups
-- **Documents**: Invoices, retail sales, transfer invoices, memorial orders, payment orders, storage input/output orders, materials movement, materials kitting, overhead expense allocation, received services, fixed asset acquisition and disposal, cash input/output orders, non-cash prepayments, returns from customers and returns to suppliers
+- **Documents**: Invoices, retail sales, transfer invoices, memorial orders, payment orders, storage input/output orders, materials movement, materials kitting, overhead expense allocation, received services, fixed asset acquisition and disposal, cash input/output orders, non-cash prepayments, returns from customers and returns to suppliers; generating and deleting document transactions
 - **Journals**: All documents, invoices, ECR checks
-- **Reports**: Accounts balances and turnover, transactions, partners balances and transactions, materials balances and operations, purchases, sales journal, fixed assets card
+- **Reports**: Accounts balances and turnover, transactions, partners balances and transactions, materials balances and operations, purchases, sales journal, fixed assets card, accrued vacation days calculation
 - **Multi-language Support**: Armenian (hy-AM), English (en-US), Russian (ru-RU)
 
 ### Key Features
@@ -177,6 +177,13 @@ Every document type supports the same four calls.
 | Return From Customer | `returnfromcustomer` | [returnfromcustomer.md](docs/api/documents/returnfromcustomer.md) |
 | Return To Supplier | `returntosupplier` | [returntosupplier.md](docs/api/documents/returntosupplier.md) |
 
+Transactions of existing documents, of any type ([transactions.md](docs/api/documents/transactions.md)):
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/documents/generatetransactions` | Generate the system transactions of documents |
+| POST | `/documents/deletetransactions` | Delete the transactions of documents |
+
 ### Journals Endpoints
 
 | Method | Endpoint | Description |
@@ -214,6 +221,8 @@ Every document type supports the same four calls.
 | POST | `/reports/salesjournal/nextpage` | Sales journal next page |
 | POST | `/reports/fixedassetscard` | Fixed assets card report |
 | POST | `/reports/fixedassetscard/nextpage` | Fixed assets card next page |
+| POST | `/reports/accruedvacationdayscalculation` | Accrued vacation days calculation report |
+| POST | `/reports/accruedvacationdayscalculation/nextpage` | Accrued vacation days calculation next page |
 
 ### System
 

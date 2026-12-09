@@ -101,6 +101,10 @@
 - /accountant/v1/documents/returnfromcustomer
 - /accountant/v1/documents/returntosupplier
 
+### Document transactions (POST, body { "documentISNs": [...] })
+- /accountant/v1/documents/generatetransactions
+- /accountant/v1/documents/deletetransactions
+
 ### Journals (POST, each with a /nextpage call)
 - /accountant/v1/journals/alldocuments
 - /accountant/v1/journals/invoices
@@ -118,6 +122,7 @@
 - /accountant/v1/reports/calculateddata
 - /accountant/v1/reports/salesjournal
 - /accountant/v1/reports/fixedassetscard
+- /accountant/v1/reports/accruedvacationdayscalculation
 
 ### System
 - GET /accountant/api/Version (no API key required)

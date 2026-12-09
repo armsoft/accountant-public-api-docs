@@ -69,3 +69,4 @@ public class ReportsClient
 // reports/calculateddata
 // reports/salesjournal
 // reports/fixedassetscard
+// reports/accruedvacationdayscalculation

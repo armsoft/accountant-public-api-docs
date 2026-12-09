@@ -1,0 +1,11 @@
+type: object
+properties:
+  succeededCount:
+    type: integer
+    format: int32
+  errors:
+    type: array
+    items:
+      $ref: "#/components/schemas/DocumentTransactionError"
+    nullable: true
+additionalProperties: false

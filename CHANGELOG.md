@@ -4,6 +4,48 @@
 
 All notable changes to the ArmSoft SME Accountant Public API are documented here.
 
+## [1.4.0] - 2026-12-09
+
+Matches the specification served at `https://api.armsoft.am/accountant/swagger/v1/swagger.json`
+— 89 paths and 101 schemas.
+
+### Added
+
+#### Documents API
+- Generate / Delete Transactions (`POST /v1/documents/generatetransactions` and
+  `POST /v1/documents/deletetransactions`) - the documents journal's **Generate transactions** and
+  **Delete transactions** commands for a list of document ISNs of any type. Documents that don't
+  qualify (already have transactions, or have none to delete) are skipped silently; failures are
+  reported per document in `errors`. New `DocumentTransactionsRequest`,
+  `DocumentTransactionsResponse` and `DocumentTransactionError` schemas. Requires a full-access
+  API key.
+
+#### Reports API
+- Accrued Vacation Days Calculation (`POST /v1/reports/accruedvacationdayscalculation`, with its
+  `/nextpage` call) - per employee, the vacation days accumulated at the period start, accrued and
+  used during the period, the balance at the period end, the average salary and the unused
+  vacation reserve. New `AccruedVacationDaysCalculationParam`,
+  `AccruedVacationDaysCalculationDataRow` and `AccruedVacationDaysCalculationDataRowApiResponse`
+  schemas. Reachable with a limited-access API key.
+
+#### Examples
+- C# `transactions.cs`, with `GenerateTransactionsAsync` / `DeleteTransactionsAsync` added to
+  `DocumentsClient.cs`; `accruedvacationdayscalculation.cs` and
+  `accruedvacationdayscalculation-nextpage.cs`.
+
+### Changed
+- `amount` on `CashInputOrder`, `CashOutputOrder` and `NonCashPrepayment`: the English caption is
+  now `Amount in AMD` (was `Sum in AMD`).
+- `taxExportType`, `submissionDate`, `baseSubmissionDate` and `overheadExpenseType`: the Armenian
+  captions are now spelled `Դուրսգրման` / `դուրսգրման` / `ձեռքբերման` (were `Դուրս գրման` /
+  `դուրս գրման` / `ձեռք բերման`) on every document and row schema that carries them. The fields
+  themselves are unchanged.
+- `swagger.json` and the generated `docs/api-reference.md` re-synced from the live specification.
+- The document and report indexes, the authentication guide's limited-access table, `README.md`,
+  `docs/index.md`, `llms.txt` and `llms-full.txt` list the new endpoints.
+
+---
+
 ## [1.3.0] - 2026-11-11
 
 Matches the specification served at `https://api.armsoft.am/accountant/swagger/v1/swagger.json`

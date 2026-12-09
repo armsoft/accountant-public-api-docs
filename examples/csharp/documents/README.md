@@ -29,6 +29,10 @@ Read / update / delete:
 
 - [`get-document.cs`](get-document.cs)
 
+Transactions:
+
+- [`transactions.cs`](transactions.cs) — delete and regenerate the transactions of documents
+
 Documents are addressed by their `isn` (a UUID) which the create call returns.
 
 See [Documents API](../../../docs/api/documents/README.md) for the endpoint reference.

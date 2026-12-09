@@ -1,0 +1,10 @@
+type: object
+properties:
+  documentISN:
+    type: string
+    description: "hy-AM: Փաստաթղթի ներքին սիստեմային համար (ISN) | en-US: Inner system number (ISN) of document | ru-RU: Внутренний системный номер документа"
+    format: uuid
+  message:
+    type: string
+    nullable: true
+additionalProperties: false

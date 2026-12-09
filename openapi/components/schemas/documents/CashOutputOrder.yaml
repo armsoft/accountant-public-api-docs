@@ -27,7 +27,7 @@ properties:
     nullable: true
   amount:
     type: number
-    description: "hy-AM: Գումար ԱԴՄ-ով | en-US: Sum in AMD | ru-RU: Сумма в НДЕ"
+    description: "hy-AM: Գումար ԱԴՄ-ով | en-US: Amount in AMD | ru-RU: Сумма в НДЕ"
     format: double
   currencyAmount:
     type: number

@@ -1,0 +1,74 @@
+type: object
+properties:
+  employeeId:
+    type: integer
+    format: int32
+  employeeCode:
+    type: string
+    description: "hy-AM: Տաբելային համար | en-US: Employee number | ru-RU: Табельный номер"
+    nullable: true
+  employeeName:
+    type: string
+    description: "hy-AM: Աշխատակից | en-US: Employee | ru-RU: Сотрудник"
+    nullable: true
+  departmentCode:
+    type: string
+    description: "hy-AM: Ստորաբաժանում | en-US: Department | ru-RU: Подразделение"
+    nullable: true
+  departmentName:
+    type: string
+    description: "hy-AM: Անվանում | en-US: Name | ru-RU: Наименование"
+    nullable: true
+  employmentStartDate:
+    type: string
+    description: "hy-AM: Ընդունման ամսաթիվ | en-US: Employment start date | ru-RU: Дата приема на работу"
+    format: date
+    nullable: true
+  dateOfDismissal:
+    type: string
+    description: "hy-AM: Ազատման ամսաթիվ | en-US: Date of dismissal | ru-RU: Дата увольнения"
+    format: date
+    nullable: true
+  annualNorm:
+    type: number
+    description: "hy-AM: Տարեկան նորմա | en-US: Annual norm | ru-RU: Годовая норма"
+    format: double
+  adjustmentDate:
+    type: string
+    description: "hy-AM: Ճշգրտման ամսաթիվ | en-US: Adjustment date | ru-RU: Дата корректировки"
+    format: date
+    nullable: true
+  adjustment:
+    type: number
+    description: "hy-AM: Ճշգրտում | en-US: Adjustment | ru-RU: Корректировка"
+    format: double
+    nullable: true
+  accumulatedDaysAtPeriodStart:
+    type: number
+    description: "hy-AM: Կուտակված օրեր ժամ. սկզբում | en-US: Accumulated days at period start | ru-RU: Накопленные дни на начало периода"
+    format: double
+  accumulatedDays:
+    type: number
+    description: "hy-AM: Կուտակված օրեր | en-US: Accumulated days | ru-RU: Накопленные дни"
+    format: double
+  usedDays:
+    type: number
+    description: "hy-AM: Օգտագործված օրեր | en-US: Used days | ru-RU: Использованные дни"
+    format: double
+  accumulatedDaysAtPeriodEnd:
+    type: number
+    description: "hy-AM: Կուտակված օրեր ժամ. վերջում | en-US: Accumulated days at period end | ru-RU: Накопленные дни на конец периода"
+    format: double
+  averageNumberOfDaysOfMonth:
+    type: number
+    description: "hy-AM: Միջին օրական գործակից | en-US: Average number of days of month | ru-RU: Среднедневной коэффициент "
+    format: double
+  averageSalary:
+    type: number
+    description: "hy-AM: Միջին աշխատավարձ | en-US: Average salary | ru-RU: Средняя зарплата"
+    format: double
+  unusedVacationReserve:
+    type: number
+    description: "hy-AM: Չօգտագործված արձակուրդի պահուստ | en-US: Unused vacation reserve | ru-RU: Резерв неиспользованных отпусков"
+    format: double
+additionalProperties: false

@@ -113,7 +113,7 @@ curl -X POST "https://api.armsoft.am/accountant/v1/documents/noncashprepayment" 
 | `partnerCode` | string | Partner |
 | `currency` | string | Currency |
 | `currencyAmount` | number | Amount in curr. |
-| `amount` | number | Sum in AMD |
+| `amount` | number | Amount in AMD |
 | `receivedPrepaymentAccount` | string | Received prepayment account |
 | `customer` | string | Customer |
 | `printExpenseConfirmingCheck` | boolean | Print expense confirming check |

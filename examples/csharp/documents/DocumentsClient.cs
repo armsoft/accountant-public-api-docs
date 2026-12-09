@@ -62,6 +62,25 @@ public class DocumentsClient
         response.EnsureSuccessStatusCode();
         return true;
     }
+
+    // -------------------------------------------------------------------------
+    // POST /documents/generatetransactions
+    // -------------------------------------------------------------------------
+    public Task<JsonElement> GenerateTransactionsAsync(IEnumerable<string> documentIsns)
+        => PostTransactionsAsync("documents/generatetransactions", documentIsns);
+
+    // -------------------------------------------------------------------------
+    // POST /documents/deletetransactions
+    // -------------------------------------------------------------------------
+    public Task<JsonElement> DeleteTransactionsAsync(IEnumerable<string> documentIsns)
+        => PostTransactionsAsync("documents/deletetransactions", documentIsns);
+
+    private async Task<JsonElement> PostTransactionsAsync(string route, IEnumerable<string> documentIsns)
+    {
+        var response = await _http.PostAsJsonAsync(route, new { documentISNs = documentIsns });
+        response.EnsureSuccessStatusCode();
+        return (await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync())).RootElement;
+    }
 }
 
 // =============================================================================

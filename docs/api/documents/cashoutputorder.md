@@ -109,7 +109,7 @@ curl -X POST "https://api.armsoft.am/accountant/v1/documents/cashoutputorder" \
 | `state` | integer | State |
 | `cashDesk` | string | Cash |
 | `currency` | string | Currency |
-| `amount` | number | Sum in AMD |
+| `amount` | number | Amount in AMD |
 | `currencyAmount` | number | Amount in curr. |
 | `ecrReturnCheckNumber` | string | ECR check num |
 | `correspondentAccount` | string | Corr. account |

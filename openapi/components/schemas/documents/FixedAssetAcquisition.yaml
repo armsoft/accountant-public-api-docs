@@ -76,7 +76,7 @@ properties:
     nullable: true
   taxExportType:
     type: string
-    description: "hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки"
+    description: "hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки"
     nullable: true
   purchaseDocumentNumber:
     type: string

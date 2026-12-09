@@ -200,6 +200,16 @@ return to supplier),
 `servicesList` (received service), `inventoriesList` (fixed asset disposal act). Payment orders,
 cash input/output orders, non-cash prepayments and fixed asset acquisition have no row list.
 
+Transactions of existing documents, of any type:
+
+- `POST /accountant/v1/documents/generatetransactions` — generate the system transactions of
+  documents that have none
+- `POST /accountant/v1/documents/deletetransactions` — delete the transactions of documents
+
+Both take `{ "documentISNs": ["..."] }` and return `{ "succeededCount": 1, "errors": [] }`.
+Documents that don't qualify are skipped silently; `errors` lists the ones that failed. They need a
+full-access API key.
+
 Create example (memorial order):
 
 ```json
@@ -248,6 +258,7 @@ Every report is a POST with a parameter object, and every report has a `/nextpag
 | Calculated Data | `/reports/calculateddata` | `startDate`, `endDate` |
 | Sales Journal | `/reports/salesjournal` | `startDate`, `endDate` |
 | Fixed Assets Card | `/reports/fixedassetscard` | `date` |
+| Accrued Vacation Days Calculation | `/reports/accruedvacationdayscalculation` | `startDate`, `endDate` |
 
 ---
 

@@ -68,7 +68,7 @@ properties:
     nullable: true
   taxExportType:
     type: string
-    description: "hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки"
+    description: "hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки"
     nullable: true
   taxInvoiceSeries:
     type: string
@@ -80,7 +80,7 @@ properties:
     nullable: true
   submissionDate:
     type: string
-    description: "hy-AM: Դուրս գրման ամսաթիվ | en-US: Submission date | ru-RU: От"
+    description: "hy-AM: Դուրսգրման ամսաթիվ | en-US: Submission date | ru-RU: От"
     format: date
     nullable: true
   comment:
