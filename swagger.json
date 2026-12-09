@@ -447,6 +447,130 @@
         }
       }
     },
+    "/v1/documents/generatetransactions": {
+      "post": {
+        "tags": [
+          "DocumentTransactions"
+        ],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Request culture (hy-AM, en-US, ru-RU)",
+            "schema": {
+              "type": "string",
+              "default": "hy-AM"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentTransactionsRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentTransactionsRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentTransactionsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentTransactionsResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentTransactionsResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentTransactionsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/documents/deletetransactions": {
+      "post": {
+        "tags": [
+          "DocumentTransactions"
+        ],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Request culture (hy-AM, en-US, ru-RU)",
+            "schema": {
+              "type": "string",
+              "default": "hy-AM"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentTransactionsRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentTransactionsRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentTransactionsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentTransactionsResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentTransactionsResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentTransactionsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
     "/v1/directories/employees/list": {
       "post": {
         "tags": [
@@ -5617,6 +5741,130 @@
         }
       }
     },
+    "/v1/reports/accruedvacationdayscalculation": {
+      "post": {
+        "tags": [
+          "Reports"
+        ],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Request culture (hy-AM, en-US, ru-RU)",
+            "schema": {
+              "type": "string",
+              "default": "hy-AM"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccruedVacationDaysCalculationParam"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccruedVacationDaysCalculationParam"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccruedVacationDaysCalculationParam"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccruedVacationDaysCalculationDataRowApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccruedVacationDaysCalculationDataRowApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccruedVacationDaysCalculationDataRowApiResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/reports/accruedvacationdayscalculation/nextpage": {
+      "post": {
+        "tags": [
+          "Reports"
+        ],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Request culture (hy-AM, en-US, ru-RU)",
+            "schema": {
+              "type": "string",
+              "default": "hy-AM"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NextPageRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NextPageRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/NextPageRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccruedVacationDaysCalculationDataRowApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccruedVacationDaysCalculationDataRowApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccruedVacationDaysCalculationDataRowApiResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
     "/v1/documents/retailsale/{isn}": {
       "get": {
         "tags": [
@@ -7993,6 +8241,155 @@
         },
         "additionalProperties": false
       },
+      "AccruedVacationDaysCalculationDataRow": {
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "employeeCode": {
+            "type": "string",
+            "description": "hy-AM: Տաբելային համար | en-US: Employee number | ru-RU: Табельный номер",
+            "nullable": true
+          },
+          "employeeName": {
+            "type": "string",
+            "description": "hy-AM: Աշխատակից | en-US: Employee | ru-RU: Сотрудник",
+            "nullable": true
+          },
+          "departmentCode": {
+            "type": "string",
+            "description": "hy-AM: Ստորաբաժանում | en-US: Department | ru-RU: Подразделение",
+            "nullable": true
+          },
+          "departmentName": {
+            "type": "string",
+            "description": "hy-AM: Անվանում | en-US: Name | ru-RU: Наименование",
+            "nullable": true
+          },
+          "employmentStartDate": {
+            "type": "string",
+            "description": "hy-AM: Ընդունման ամսաթիվ | en-US: Employment start date | ru-RU: Дата приема на работу",
+            "format": "date",
+            "nullable": true
+          },
+          "dateOfDismissal": {
+            "type": "string",
+            "description": "hy-AM: Ազատման ամսաթիվ | en-US: Date of dismissal | ru-RU: Дата увольнения",
+            "format": "date",
+            "nullable": true
+          },
+          "annualNorm": {
+            "type": "number",
+            "description": "hy-AM: Տարեկան նորմա | en-US: Annual norm | ru-RU: Годовая норма",
+            "format": "double"
+          },
+          "adjustmentDate": {
+            "type": "string",
+            "description": "hy-AM: Ճշգրտման ամսաթիվ | en-US: Adjustment date | ru-RU: Дата корректировки",
+            "format": "date",
+            "nullable": true
+          },
+          "adjustment": {
+            "type": "number",
+            "description": "hy-AM: Ճշգրտում | en-US: Adjustment | ru-RU: Корректировка",
+            "format": "double",
+            "nullable": true
+          },
+          "accumulatedDaysAtPeriodStart": {
+            "type": "number",
+            "description": "hy-AM: Կուտակված օրեր ժամ. սկզբում | en-US: Accumulated days at period start | ru-RU: Накопленные дни на начало периода",
+            "format": "double"
+          },
+          "accumulatedDays": {
+            "type": "number",
+            "description": "hy-AM: Կուտակված օրեր | en-US: Accumulated days | ru-RU: Накопленные дни",
+            "format": "double"
+          },
+          "usedDays": {
+            "type": "number",
+            "description": "hy-AM: Օգտագործված օրեր | en-US: Used days | ru-RU: Использованные дни",
+            "format": "double"
+          },
+          "accumulatedDaysAtPeriodEnd": {
+            "type": "number",
+            "description": "hy-AM: Կուտակված օրեր ժամ. վերջում | en-US: Accumulated days at period end | ru-RU: Накопленные дни на конец периода",
+            "format": "double"
+          },
+          "averageNumberOfDaysOfMonth": {
+            "type": "number",
+            "description": "hy-AM: Միջին օրական գործակից | en-US: Average number of days of month | ru-RU: Среднедневной коэффициент ",
+            "format": "double"
+          },
+          "averageSalary": {
+            "type": "number",
+            "description": "hy-AM: Միջին աշխատավարձ | en-US: Average salary | ru-RU: Средняя зарплата",
+            "format": "double"
+          },
+          "unusedVacationReserve": {
+            "type": "number",
+            "description": "hy-AM: Չօգտագործված արձակուրդի պահուստ | en-US: Unused vacation reserve | ru-RU: Резерв неиспользованных отпусков",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AccruedVacationDaysCalculationDataRowApiResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccruedVacationDaysCalculationDataRow"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AccruedVacationDaysCalculationParam": {
+        "type": "object",
+        "properties": {
+          "pageSize": {
+            "type": "integer",
+            "description": "hy-AM:  էջ  | en-US:  page | ru-RU: страница",
+            "format": "int32",
+            "nullable": true
+          },
+          "startDate": {
+            "type": "string",
+            "description": "hy-AM: Ժամանակահատվածի սկիզբ | en-US: Period begin | ru-RU: Начало периода",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "hy-AM: Ժամանակահատվածի վերջ | en-US: Period end | ru-RU: Конец периода",
+            "format": "date"
+          },
+          "employees": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "hy-AM: Աշխատակիցներ | en-US: Employees | ru-RU: Сотрудники",
+            "nullable": true
+          },
+          "department": {
+            "type": "string",
+            "description": "hy-AM: Ստորաբաժանում | en-US: Department | ru-RU: Подразделение",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "AllDocumentsJournalDataRow": {
         "type": "object",
         "properties": {
@@ -8590,7 +8987,7 @@
           },
           "amount": {
             "type": "number",
-            "description": "hy-AM: Գումար ԱԴՄ-ով | en-US: Sum in AMD | ru-RU: Сумма в НДЕ",
+            "description": "hy-AM: Գումար ԱԴՄ-ով | en-US: Amount in AMD | ru-RU: Сумма в НДЕ",
             "format": "double"
           },
           "currencyAmount": {
@@ -8680,7 +9077,7 @@
           },
           "amount": {
             "type": "number",
-            "description": "hy-AM: Գումար ԱԴՄ-ով | en-US: Sum in AMD | ru-RU: Сумма в НДЕ",
+            "description": "hy-AM: Գումար ԱԴՄ-ով | en-US: Amount in AMD | ru-RU: Сумма в НДЕ",
             "format": "double"
           },
           "currencyAmount": {
@@ -8740,6 +9137,55 @@
           "otherInformation": {
             "type": "string",
             "description": "hy-AM: Այլ տեղեկություններ | en-US: Other information | ru-RU: Дополнительная информация",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DocumentTransactionError": {
+        "type": "object",
+        "properties": {
+          "documentISN": {
+            "type": "string",
+            "description": "hy-AM: Փաստաթղթի ներքին սիստեմային համար (ISN) | en-US: Inner system number (ISN) of document | ru-RU: Внутренний системный номер документа",
+            "format": "uuid"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DocumentTransactionsRequest": {
+        "required": [
+          "documentISNs"
+        ],
+        "type": "object",
+        "properties": {
+          "documentISNs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "hy-AM: Փաստաթղթի ներքին սիստեմային համար (ISN) | en-US: Inner system number (ISN) of document | ru-RU: Внутренний системный номер документа"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DocumentTransactionsResponse": {
+        "type": "object",
+        "properties": {
+          "succeededCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DocumentTransactionError"
+            },
             "nullable": true
           }
         },
@@ -9700,7 +10146,7 @@
           },
           "taxExportType": {
             "type": "string",
-            "description": "hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
+            "description": "hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
             "nullable": true
           },
           "purchaseDocumentNumber": {
@@ -10155,7 +10601,7 @@
           },
           "taxExportType": {
             "type": "string",
-            "description": "hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
+            "description": "hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
             "nullable": true
           },
           "purchaseDocumentNumber": {
@@ -10354,7 +10800,7 @@
           },
           "taxExportType": {
             "type": "string",
-            "description": "hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
+            "description": "hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
             "nullable": true
           },
           "taxInvoiceSeries": {
@@ -10369,7 +10815,7 @@
           },
           "submissionDate": {
             "type": "string",
-            "description": "hy-AM: Դուրս գրման ամսաթիվ | en-US: Submission date | ru-RU: От",
+            "description": "hy-AM: Դուրսգրման ամսաթիվ | en-US: Submission date | ru-RU: От",
             "format": "date",
             "nullable": true
           },
@@ -10606,7 +11052,7 @@
           },
           "submissionDate": {
             "type": "string",
-            "description": "hy-AM: Դուրս գրման ամսաթիվ | en-US: Submission date | ru-RU: От",
+            "description": "hy-AM: Դուրսգրման ամսաթիվ | en-US: Submission date | ru-RU: От",
             "format": "date",
             "nullable": true
           },
@@ -10675,7 +11121,7 @@
           },
           "taxExportType": {
             "type": "string",
-            "description": "hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
+            "description": "hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
             "nullable": true
           },
           "userName": {
@@ -11766,7 +12212,7 @@
           },
           "taxExportType": {
             "type": "string",
-            "description": "hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
+            "description": "hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
             "nullable": true
           },
           "taxInvoiceSeries": {
@@ -11781,7 +12227,7 @@
           },
           "submissionDate": {
             "type": "string",
-            "description": "hy-AM: Դուրս գրման ամսաթիվ | en-US: Submission date | ru-RU: От",
+            "description": "hy-AM: Դուրսգրման ամսաթիվ | en-US: Submission date | ru-RU: От",
             "format": "date",
             "nullable": true
           },
@@ -12436,7 +12882,7 @@
           },
           "amount": {
             "type": "number",
-            "description": "hy-AM: Գումար ԱԴՄ-ով | en-US: Sum in AMD | ru-RU: Сумма в НДЕ",
+            "description": "hy-AM: Գումար ԱԴՄ-ով | en-US: Amount in AMD | ru-RU: Сумма в НДЕ",
             "format": "double"
           },
           "receivedPrepaymentAccount": {
@@ -12549,7 +12995,7 @@
           },
           "taxExportType": {
             "type": "string",
-            "description": "hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
+            "description": "hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
             "nullable": true
           },
           "purchaseDocumentNumber": {
@@ -12570,7 +13016,7 @@
           },
           "overheadExpenseType": {
             "type": "string",
-            "description": "hy-AM: Հավելյալ ծախսի ձեռք բերման տեսակ | en-US: Overhead expenses obtaining type | ru-RU: Вид приобретения дополнительного расхода",
+            "description": "hy-AM: Հավելյալ ծախսի ձեռքբերման տեսակ | en-US: Overhead expenses obtaining type | ru-RU: Вид приобретения дополнительного расхода",
             "nullable": true
           },
           "vatCalculationType": {
@@ -13746,7 +14192,7 @@
           },
           "taxExportType": {
             "type": "string",
-            "description": "hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
+            "description": "hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
             "nullable": true
           },
           "purchaseDocumentNumber": {
@@ -13756,7 +14202,7 @@
           },
           "submissionDate": {
             "type": "string",
-            "description": "hy-AM: Դուրս գրման ամսաթիվ | en-US: Submission date | ru-RU: От",
+            "description": "hy-AM: Դուրսգրման ամսաթիվ | en-US: Submission date | ru-RU: От",
             "format": "date",
             "nullable": true
           },
@@ -13984,7 +14430,7 @@
           },
           "taxExportType": {
             "type": "string",
-            "description": "hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
+            "description": "hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
             "nullable": true
           },
           "taxInvoiceSeries": {
@@ -13999,7 +14445,7 @@
           },
           "submissionDate": {
             "type": "string",
-            "description": "hy-AM: Դուրս գրման ամսաթիվ | en-US: Submission date | ru-RU: От",
+            "description": "hy-AM: Դուրսգրման ամսաթիվ | en-US: Submission date | ru-RU: От",
             "format": "date",
             "nullable": true
           },
@@ -14410,13 +14856,13 @@
           },
           "baseSubmissionDate": {
             "type": "string",
-            "description": "hy-AM: Հիմք դուրս գրման ա/թ | en-US: Base submission date | ru-RU: Основание дата выписки",
+            "description": "hy-AM: Հիմք դուրսգրման ա/թ | en-US: Base submission date | ru-RU: Основание дата выписки",
             "format": "date",
             "nullable": true
           },
           "taxExportType": {
             "type": "string",
-            "description": "hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
+            "description": "hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
             "nullable": true
           },
           "taxInvoiceSeries": {
@@ -14431,7 +14877,7 @@
           },
           "submissionDate": {
             "type": "string",
-            "description": "hy-AM: Դուրս գրման ամսաթիվ | en-US: Submission date | ru-RU: От",
+            "description": "hy-AM: Դուրսգրման ամսաթիվ | en-US: Submission date | ru-RU: От",
             "format": "date",
             "nullable": true
           },
@@ -14837,7 +15283,7 @@
           },
           "baseSubmissionDate": {
             "type": "string",
-            "description": "hy-AM: Հիմք դուրս գրման ա/թ | en-US: Base submission date | ru-RU: Основание дата выписки",
+            "description": "hy-AM: Հիմք դուրսգրման ա/թ | en-US: Base submission date | ru-RU: Основание дата выписки",
             "format": "date",
             "nullable": true
           },
@@ -15792,7 +16238,7 @@
           },
           "taxExportType": {
             "type": "string",
-            "description": "hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
+            "description": "hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки",
             "nullable": true
           },
           "purchaseDocumentNumber": {
@@ -16888,6 +17334,9 @@
     },
     {
       "name": "CashOutputOrder"
+    },
+    {
+      "name": "DocumentTransactions"
     },
     {
       "name": "Employees"

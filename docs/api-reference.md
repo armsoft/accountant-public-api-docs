@@ -1781,6 +1781,436 @@ To perform this operation, you must be authenticated by means of one of the foll
 API Key
 </aside>
 
+<h1 id="accountant-public-api-documenttransactions">DocumentTransactions</h1>
+
+## post__v1_documents_generatetransactions
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /accountant/v1/documents/generatetransactions \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: text/plain' \
+  -H 'Accept-Language: hy-AM' \
+  -H 'apiKey: API_KEY'
+
+```
+
+```http
+POST /accountant/v1/documents/generatetransactions HTTP/1.1
+
+Content-Type: application/json
+Accept: text/plain
+Accept-Language: hy-AM
+
+```
+
+```javascript
+const inputBody = '{
+  "documentISNs": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ]
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'text/plain',
+  'Accept-Language':'hy-AM',
+  'apiKey':'API_KEY'
+};
+
+fetch('/accountant/v1/documents/generatetransactions',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'text/plain',
+  'Accept-Language' => 'hy-AM',
+  'apiKey' => 'API_KEY'
+}
+
+result = RestClient.post '/accountant/v1/documents/generatetransactions',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'text/plain',
+  'Accept-Language': 'hy-AM',
+  'apiKey': 'API_KEY'
+}
+
+r = requests.post('/accountant/v1/documents/generatetransactions', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'text/plain',
+    'Accept-Language' => 'hy-AM',
+    'apiKey' => 'API_KEY',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/accountant/v1/documents/generatetransactions', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/accountant/v1/documents/generatetransactions");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"text/plain"},
+        "Accept-Language": []string{"hy-AM"},
+        "apiKey": []string{"API_KEY"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/accountant/v1/documents/generatetransactions", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /v1/documents/generatetransactions`
+
+> Body parameter
+
+```json
+{
+  "documentISNs": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ]
+}
+```
+
+<h3 id="post__v1_documents_generatetransactions-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|Accept-Language|header|string|false|Request culture (hy-AM, en-US, ru-RU)|
+|body|body|[DocumentTransactionsRequest](#schemadocumenttransactionsrequest)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```
+{"succeededCount":0,"errors":[{"documentISN":"d1680916-1e09-4ff5-a3a6-1d02e24856de","message":"string"}]}
+```
+
+```json
+{
+  "succeededCount": 0,
+  "errors": [
+    {
+      "documentISN": "d1680916-1e09-4ff5-a3a6-1d02e24856de",
+      "message": "string"
+    }
+  ]
+}
+```
+
+<h3 id="post__v1_documents_generatetransactions-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[DocumentTransactionsResponse](#schemadocumenttransactionsresponse)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Unauthorized|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+API Key
+</aside>
+
+## post__v1_documents_deletetransactions
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /accountant/v1/documents/deletetransactions \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: text/plain' \
+  -H 'Accept-Language: hy-AM' \
+  -H 'apiKey: API_KEY'
+
+```
+
+```http
+POST /accountant/v1/documents/deletetransactions HTTP/1.1
+
+Content-Type: application/json
+Accept: text/plain
+Accept-Language: hy-AM
+
+```
+
+```javascript
+const inputBody = '{
+  "documentISNs": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ]
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'text/plain',
+  'Accept-Language':'hy-AM',
+  'apiKey':'API_KEY'
+};
+
+fetch('/accountant/v1/documents/deletetransactions',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'text/plain',
+  'Accept-Language' => 'hy-AM',
+  'apiKey' => 'API_KEY'
+}
+
+result = RestClient.post '/accountant/v1/documents/deletetransactions',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'text/plain',
+  'Accept-Language': 'hy-AM',
+  'apiKey': 'API_KEY'
+}
+
+r = requests.post('/accountant/v1/documents/deletetransactions', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'text/plain',
+    'Accept-Language' => 'hy-AM',
+    'apiKey' => 'API_KEY',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/accountant/v1/documents/deletetransactions', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/accountant/v1/documents/deletetransactions");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"text/plain"},
+        "Accept-Language": []string{"hy-AM"},
+        "apiKey": []string{"API_KEY"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/accountant/v1/documents/deletetransactions", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /v1/documents/deletetransactions`
+
+> Body parameter
+
+```json
+{
+  "documentISNs": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ]
+}
+```
+
+<h3 id="post__v1_documents_deletetransactions-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|Accept-Language|header|string|false|Request culture (hy-AM, en-US, ru-RU)|
+|body|body|[DocumentTransactionsRequest](#schemadocumenttransactionsrequest)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```
+{"succeededCount":0,"errors":[{"documentISN":"d1680916-1e09-4ff5-a3a6-1d02e24856de","message":"string"}]}
+```
+
+```json
+{
+  "succeededCount": 0,
+  "errors": [
+    {
+      "documentISN": "d1680916-1e09-4ff5-a3a6-1d02e24856de",
+      "message": "string"
+    }
+  ]
+}
+```
+
+<h3 id="post__v1_documents_deletetransactions-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[DocumentTransactionsResponse](#schemadocumenttransactionsresponse)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Unauthorized|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+API Key
+</aside>
+
 <h1 id="accountant-public-api-employees">Employees</h1>
 
 ## post__v1_directories_employees_list
@@ -25133,6 +25563,472 @@ To perform this operation, you must be authenticated by means of one of the foll
 API Key
 </aside>
 
+## post__v1_reports_accruedvacationdayscalculation
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /accountant/v1/reports/accruedvacationdayscalculation \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: text/plain' \
+  -H 'Accept-Language: hy-AM' \
+  -H 'apiKey: API_KEY'
+
+```
+
+```http
+POST /accountant/v1/reports/accruedvacationdayscalculation HTTP/1.1
+
+Content-Type: application/json
+Accept: text/plain
+Accept-Language: hy-AM
+
+```
+
+```javascript
+const inputBody = '{
+  "pageSize": 0,
+  "startDate": "2019-08-24",
+  "endDate": "2019-08-24",
+  "employees": [
+    "string"
+  ],
+  "department": "string"
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'text/plain',
+  'Accept-Language':'hy-AM',
+  'apiKey':'API_KEY'
+};
+
+fetch('/accountant/v1/reports/accruedvacationdayscalculation',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'text/plain',
+  'Accept-Language' => 'hy-AM',
+  'apiKey' => 'API_KEY'
+}
+
+result = RestClient.post '/accountant/v1/reports/accruedvacationdayscalculation',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'text/plain',
+  'Accept-Language': 'hy-AM',
+  'apiKey': 'API_KEY'
+}
+
+r = requests.post('/accountant/v1/reports/accruedvacationdayscalculation', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'text/plain',
+    'Accept-Language' => 'hy-AM',
+    'apiKey' => 'API_KEY',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/accountant/v1/reports/accruedvacationdayscalculation', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/accountant/v1/reports/accruedvacationdayscalculation");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"text/plain"},
+        "Accept-Language": []string{"hy-AM"},
+        "apiKey": []string{"API_KEY"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/accountant/v1/reports/accruedvacationdayscalculation", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /v1/reports/accruedvacationdayscalculation`
+
+> Body parameter
+
+```json
+{
+  "pageSize": 0,
+  "startDate": "2019-08-24",
+  "endDate": "2019-08-24",
+  "employees": [
+    "string"
+  ],
+  "department": "string"
+}
+```
+
+<h3 id="post__v1_reports_accruedvacationdayscalculation-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|Accept-Language|header|string|false|Request culture (hy-AM, en-US, ru-RU)|
+|body|body|[AccruedVacationDaysCalculationParam](#schemaaccruedvacationdayscalculationparam)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```
+{"id":"497f6eca-6276-4993-bfeb-53cbbbba6f08","hasMore":true,"data":[{"employeeId":0,"employeeCode":"string","employeeName":"string","departmentCode":"string","departmentName":"string","employmentStartDate":"2019-08-24","dateOfDismissal":"2019-08-24","annualNorm":0.1,"adjustmentDate":"2019-08-24","adjustment":0.1,"accumulatedDaysAtPeriodStart":0.1,"accumulatedDays":0.1,"usedDays":0.1,"accumulatedDaysAtPeriodEnd":0.1,"averageNumberOfDaysOfMonth":0.1,"averageSalary":0.1,"unusedVacationReserve":0.1}]}
+```
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "hasMore": true,
+  "data": [
+    {
+      "employeeId": 0,
+      "employeeCode": "string",
+      "employeeName": "string",
+      "departmentCode": "string",
+      "departmentName": "string",
+      "employmentStartDate": "2019-08-24",
+      "dateOfDismissal": "2019-08-24",
+      "annualNorm": 0.1,
+      "adjustmentDate": "2019-08-24",
+      "adjustment": 0.1,
+      "accumulatedDaysAtPeriodStart": 0.1,
+      "accumulatedDays": 0.1,
+      "usedDays": 0.1,
+      "accumulatedDaysAtPeriodEnd": 0.1,
+      "averageNumberOfDaysOfMonth": 0.1,
+      "averageSalary": 0.1,
+      "unusedVacationReserve": 0.1
+    }
+  ]
+}
+```
+
+<h3 id="post__v1_reports_accruedvacationdayscalculation-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[AccruedVacationDaysCalculationDataRowApiResponse](#schemaaccruedvacationdayscalculationdatarowapiresponse)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Unauthorized|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+API Key
+</aside>
+
+## post__v1_reports_accruedvacationdayscalculation_nextpage
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /accountant/v1/reports/accruedvacationdayscalculation/nextpage \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: text/plain' \
+  -H 'Accept-Language: hy-AM' \
+  -H 'apiKey: API_KEY'
+
+```
+
+```http
+POST /accountant/v1/reports/accruedvacationdayscalculation/nextpage HTTP/1.1
+
+Content-Type: application/json
+Accept: text/plain
+Accept-Language: hy-AM
+
+```
+
+```javascript
+const inputBody = '{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "close": true
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'text/plain',
+  'Accept-Language':'hy-AM',
+  'apiKey':'API_KEY'
+};
+
+fetch('/accountant/v1/reports/accruedvacationdayscalculation/nextpage',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'text/plain',
+  'Accept-Language' => 'hy-AM',
+  'apiKey' => 'API_KEY'
+}
+
+result = RestClient.post '/accountant/v1/reports/accruedvacationdayscalculation/nextpage',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'text/plain',
+  'Accept-Language': 'hy-AM',
+  'apiKey': 'API_KEY'
+}
+
+r = requests.post('/accountant/v1/reports/accruedvacationdayscalculation/nextpage', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'text/plain',
+    'Accept-Language' => 'hy-AM',
+    'apiKey' => 'API_KEY',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/accountant/v1/reports/accruedvacationdayscalculation/nextpage', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/accountant/v1/reports/accruedvacationdayscalculation/nextpage");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"text/plain"},
+        "Accept-Language": []string{"hy-AM"},
+        "apiKey": []string{"API_KEY"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/accountant/v1/reports/accruedvacationdayscalculation/nextpage", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /v1/reports/accruedvacationdayscalculation/nextpage`
+
+> Body parameter
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "close": true
+}
+```
+
+<h3 id="post__v1_reports_accruedvacationdayscalculation_nextpage-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|Accept-Language|header|string|false|Request culture (hy-AM, en-US, ru-RU)|
+|body|body|[NextPageRequest](#schemanextpagerequest)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```
+{"id":"497f6eca-6276-4993-bfeb-53cbbbba6f08","hasMore":true,"data":[{"employeeId":0,"employeeCode":"string","employeeName":"string","departmentCode":"string","departmentName":"string","employmentStartDate":"2019-08-24","dateOfDismissal":"2019-08-24","annualNorm":0.1,"adjustmentDate":"2019-08-24","adjustment":0.1,"accumulatedDaysAtPeriodStart":0.1,"accumulatedDays":0.1,"usedDays":0.1,"accumulatedDaysAtPeriodEnd":0.1,"averageNumberOfDaysOfMonth":0.1,"averageSalary":0.1,"unusedVacationReserve":0.1}]}
+```
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "hasMore": true,
+  "data": [
+    {
+      "employeeId": 0,
+      "employeeCode": "string",
+      "employeeName": "string",
+      "departmentCode": "string",
+      "departmentName": "string",
+      "employmentStartDate": "2019-08-24",
+      "dateOfDismissal": "2019-08-24",
+      "annualNorm": 0.1,
+      "adjustmentDate": "2019-08-24",
+      "adjustment": 0.1,
+      "accumulatedDaysAtPeriodStart": 0.1,
+      "accumulatedDays": 0.1,
+      "usedDays": 0.1,
+      "accumulatedDaysAtPeriodEnd": 0.1,
+      "averageNumberOfDaysOfMonth": 0.1,
+      "averageSalary": 0.1,
+      "unusedVacationReserve": 0.1
+    }
+  ]
+}
+```
+
+<h3 id="post__v1_reports_accruedvacationdayscalculation_nextpage-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[AccruedVacationDaysCalculationDataRowApiResponse](#schemaaccruedvacationdayscalculationdatarowapiresponse)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Unauthorized|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+API Key
+</aside>
+
 <h1 id="accountant-public-api-retailsale">RetailSale</h1>
 
 ## get__v1_documents_retailsale_{isn}
@@ -35078,6 +35974,132 @@ This operation does not require authentication
 |showAnalytics2|boolean|false|none|hy-AM: Ցույց տալ անալիտիկ խումբ 2 | en-US: Show the analytical dim. 2 | ru-RU: Показать аналитическая группа 2|
 |showZeroRows|boolean|false|none|hy-AM: Ցույց տալ զրոյական տողերը | en-US: Show zero rows | ru-RU: Показать нулевые строки|
 
+<h2 id="tocS_AccruedVacationDaysCalculationDataRow">AccruedVacationDaysCalculationDataRow</h2>
+<!-- backwards compatibility -->
+<a id="schemaaccruedvacationdayscalculationdatarow"></a>
+<a id="schema_AccruedVacationDaysCalculationDataRow"></a>
+<a id="tocSaccruedvacationdayscalculationdatarow"></a>
+<a id="tocsaccruedvacationdayscalculationdatarow"></a>
+
+```json
+{
+  "employeeId": 0,
+  "employeeCode": "string",
+  "employeeName": "string",
+  "departmentCode": "string",
+  "departmentName": "string",
+  "employmentStartDate": "2019-08-24",
+  "dateOfDismissal": "2019-08-24",
+  "annualNorm": 0.1,
+  "adjustmentDate": "2019-08-24",
+  "adjustment": 0.1,
+  "accumulatedDaysAtPeriodStart": 0.1,
+  "accumulatedDays": 0.1,
+  "usedDays": 0.1,
+  "accumulatedDaysAtPeriodEnd": 0.1,
+  "averageNumberOfDaysOfMonth": 0.1,
+  "averageSalary": 0.1,
+  "unusedVacationReserve": 0.1
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|employeeId|integer(int32)|false|none|none|
+|employeeCode|string¦null|false|none|hy-AM: Տաբելային համար | en-US: Employee number | ru-RU: Табельный номер|
+|employeeName|string¦null|false|none|hy-AM: Աշխատակից | en-US: Employee | ru-RU: Сотрудник|
+|departmentCode|string¦null|false|none|hy-AM: Ստորաբաժանում | en-US: Department | ru-RU: Подразделение|
+|departmentName|string¦null|false|none|hy-AM: Անվանում | en-US: Name | ru-RU: Наименование|
+|employmentStartDate|string(date)¦null|false|none|hy-AM: Ընդունման ամսաթիվ | en-US: Employment start date | ru-RU: Дата приема на работу|
+|dateOfDismissal|string(date)¦null|false|none|hy-AM: Ազատման ամսաթիվ | en-US: Date of dismissal | ru-RU: Дата увольнения|
+|annualNorm|number(double)|false|none|hy-AM: Տարեկան նորմա | en-US: Annual norm | ru-RU: Годовая норма|
+|adjustmentDate|string(date)¦null|false|none|hy-AM: Ճշգրտման ամսաթիվ | en-US: Adjustment date | ru-RU: Дата корректировки|
+|adjustment|number(double)¦null|false|none|hy-AM: Ճշգրտում | en-US: Adjustment | ru-RU: Корректировка|
+|accumulatedDaysAtPeriodStart|number(double)|false|none|hy-AM: Կուտակված օրեր ժամ. սկզբում | en-US: Accumulated days at period start | ru-RU: Накопленные дни на начало периода|
+|accumulatedDays|number(double)|false|none|hy-AM: Կուտակված օրեր | en-US: Accumulated days | ru-RU: Накопленные дни|
+|usedDays|number(double)|false|none|hy-AM: Օգտագործված օրեր | en-US: Used days | ru-RU: Использованные дни|
+|accumulatedDaysAtPeriodEnd|number(double)|false|none|hy-AM: Կուտակված օրեր ժամ. վերջում | en-US: Accumulated days at period end | ru-RU: Накопленные дни на конец периода|
+|averageNumberOfDaysOfMonth|number(double)|false|none|hy-AM: Միջին օրական գործակից | en-US: Average number of days of month | ru-RU: Среднедневной коэффициент|
+|averageSalary|number(double)|false|none|hy-AM: Միջին աշխատավարձ | en-US: Average salary | ru-RU: Средняя зарплата|
+|unusedVacationReserve|number(double)|false|none|hy-AM: Չօգտագործված արձակուրդի պահուստ | en-US: Unused vacation reserve | ru-RU: Резерв неиспользованных отпусков|
+
+<h2 id="tocS_AccruedVacationDaysCalculationDataRowApiResponse">AccruedVacationDaysCalculationDataRowApiResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaaccruedvacationdayscalculationdatarowapiresponse"></a>
+<a id="schema_AccruedVacationDaysCalculationDataRowApiResponse"></a>
+<a id="tocSaccruedvacationdayscalculationdatarowapiresponse"></a>
+<a id="tocsaccruedvacationdayscalculationdatarowapiresponse"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "hasMore": true,
+  "data": [
+    {
+      "employeeId": 0,
+      "employeeCode": "string",
+      "employeeName": "string",
+      "departmentCode": "string",
+      "departmentName": "string",
+      "employmentStartDate": "2019-08-24",
+      "dateOfDismissal": "2019-08-24",
+      "annualNorm": 0.1,
+      "adjustmentDate": "2019-08-24",
+      "adjustment": 0.1,
+      "accumulatedDaysAtPeriodStart": 0.1,
+      "accumulatedDays": 0.1,
+      "usedDays": 0.1,
+      "accumulatedDaysAtPeriodEnd": 0.1,
+      "averageNumberOfDaysOfMonth": 0.1,
+      "averageSalary": 0.1,
+      "unusedVacationReserve": 0.1
+    }
+  ]
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|false|none|none|
+|hasMore|boolean|false|none|none|
+|data|[[AccruedVacationDaysCalculationDataRow](#schemaaccruedvacationdayscalculationdatarow)]¦null|false|none|none|
+
+<h2 id="tocS_AccruedVacationDaysCalculationParam">AccruedVacationDaysCalculationParam</h2>
+<!-- backwards compatibility -->
+<a id="schemaaccruedvacationdayscalculationparam"></a>
+<a id="schema_AccruedVacationDaysCalculationParam"></a>
+<a id="tocSaccruedvacationdayscalculationparam"></a>
+<a id="tocsaccruedvacationdayscalculationparam"></a>
+
+```json
+{
+  "pageSize": 0,
+  "startDate": "2019-08-24",
+  "endDate": "2019-08-24",
+  "employees": [
+    "string"
+  ],
+  "department": "string"
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|pageSize|integer(int32)¦null|false|none|hy-AM:  էջ  | en-US:  page | ru-RU: страница|
+|startDate|string(date)|false|none|hy-AM: Ժամանակահատվածի սկիզբ | en-US: Period begin | ru-RU: Начало периода|
+|endDate|string(date)|false|none|hy-AM: Ժամանակահատվածի վերջ | en-US: Period end | ru-RU: Конец периода|
+|employees|[string]¦null|false|none|hy-AM: Աշխատակիցներ | en-US: Employees | ru-RU: Сотрудники|
+|department|string¦null|false|none|hy-AM: Ստորաբաժանում | en-US: Department | ru-RU: Подразделение|
+
 <h2 id="tocS_AllDocumentsJournalDataRow">AllDocumentsJournalDataRow</h2>
 <!-- backwards compatibility -->
 <a id="schemaalldocumentsjournaldatarow"></a>
@@ -35536,7 +36558,7 @@ This operation does not require authentication
 |state|integer(int32)|false|none|hy-AM: Վիճակ | en-US: State | ru-RU: Состояние|
 |cashDesk|string¦null|false|none|hy-AM: Դրամարկղ | en-US: Cash | ru-RU: Касса|
 |currency|string¦null|false|none|hy-AM: Արժույթ | en-US: Currency | ru-RU: Валюта|
-|amount|number(double)|false|none|hy-AM: Գումար ԱԴՄ-ով | en-US: Sum in AMD | ru-RU: Сумма в НДЕ|
+|amount|number(double)|false|none|hy-AM: Գումար ԱԴՄ-ով | en-US: Amount in AMD | ru-RU: Сумма в НДЕ|
 |currencyAmount|number(double)|false|none|hy-AM: Գումար արժ. | en-US: Amount in curr. | ru-RU: Сумма в валюте|
 |ecrCheckNumber|string¦null|false|none|none|
 |correspondentAccount|string¦null|false|none|hy-AM: Թղթակցող հաշիվ | en-US: Corr. account | ru-RU: Корр. счет|
@@ -35590,7 +36612,7 @@ This operation does not require authentication
 |state|integer(int32)|false|none|hy-AM: Վիճակ | en-US: State | ru-RU: Состояние|
 |cashDesk|string¦null|false|none|hy-AM: Դրամարկղ | en-US: Cash | ru-RU: Касса|
 |currency|string¦null|false|none|hy-AM: Արժույթ | en-US: Currency | ru-RU: Валюта|
-|amount|number(double)|false|none|hy-AM: Գումար ԱԴՄ-ով | en-US: Sum in AMD | ru-RU: Сумма в НДЕ|
+|amount|number(double)|false|none|hy-AM: Գումար ԱԴՄ-ով | en-US: Amount in AMD | ru-RU: Сумма в НДЕ|
 |currencyAmount|number(double)|false|none|hy-AM: Գումար արժ. | en-US: Amount in curr. | ru-RU: Сумма в валюте|
 |ecrReturnCheckNumber|string¦null|false|none|none|
 |correspondentAccount|string¦null|false|none|hy-AM: Թղթակցող հաշիվ | en-US: Corr. account | ru-RU: Корр. счет|
@@ -35603,6 +36625,77 @@ This operation does not require authentication
 |base|string¦null|false|none|hy-AM: Հիմքը | en-US: Base | ru-RU: Основание|
 |enclosure|string¦null|false|none|hy-AM: Հավելված | en-US: Enclosure | ru-RU: Приложение|
 |otherInformation|string¦null|false|none|hy-AM: Այլ տեղեկություններ | en-US: Other information | ru-RU: Дополнительная информация|
+
+<h2 id="tocS_DocumentTransactionError">DocumentTransactionError</h2>
+<!-- backwards compatibility -->
+<a id="schemadocumenttransactionerror"></a>
+<a id="schema_DocumentTransactionError"></a>
+<a id="tocSdocumenttransactionerror"></a>
+<a id="tocsdocumenttransactionerror"></a>
+
+```json
+{
+  "documentISN": "d1680916-1e09-4ff5-a3a6-1d02e24856de",
+  "message": "string"
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|documentISN|string(uuid)|false|none|hy-AM: Փաստաթղթի ներքին սիստեմային համար (ISN) | en-US: Inner system number (ISN) of document | ru-RU: Внутренний системный номер документа|
+|message|string¦null|false|none|none|
+
+<h2 id="tocS_DocumentTransactionsRequest">DocumentTransactionsRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemadocumenttransactionsrequest"></a>
+<a id="schema_DocumentTransactionsRequest"></a>
+<a id="tocSdocumenttransactionsrequest"></a>
+<a id="tocsdocumenttransactionsrequest"></a>
+
+```json
+{
+  "documentISNs": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ]
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|documentISNs|[string]|true|none|hy-AM: Փաստաթղթի ներքին սիստեմային համար (ISN) | en-US: Inner system number (ISN) of document | ru-RU: Внутренний системный номер документа|
+
+<h2 id="tocS_DocumentTransactionsResponse">DocumentTransactionsResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemadocumenttransactionsresponse"></a>
+<a id="schema_DocumentTransactionsResponse"></a>
+<a id="tocSdocumenttransactionsresponse"></a>
+<a id="tocsdocumenttransactionsresponse"></a>
+
+```json
+{
+  "succeededCount": 0,
+  "errors": [
+    {
+      "documentISN": "d1680916-1e09-4ff5-a3a6-1d02e24856de",
+      "message": "string"
+    }
+  ]
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|succeededCount|integer(int32)|false|none|none|
+|errors|[[DocumentTransactionError](#schemadocumenttransactionerror)]¦null|false|none|none|
 
 <h2 id="tocS_ECRChecksJournalDataRow">ECRChecksJournalDataRow</h2>
 <!-- backwards compatibility -->
@@ -36222,7 +37315,7 @@ This operation does not require authentication
 |supplierAccount|string¦null|false|none|hy-AM: Մատակարարի հաշիվ | en-US: Supplier account | ru-RU: Счет поставщика|
 |analytic1|string¦null|false|none|hy-AM: Անալիտիկ խումբ 1 | en-US: Analytical dimension 1 | ru-RU: Аналитическая группа 1|
 |analytic2|string¦null|false|none|hy-AM: Անալիտիկ խումբ 2 | en-US: Analytical dimension 2 | ru-RU: Аналитическая группа 2|
-|taxExportType|string¦null|false|none|hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
+|taxExportType|string¦null|false|none|hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
 |purchaseDocumentNumber|string¦null|false|none|hy-AM: Ձեռքբերման փաստաթղթի N | en-US: Purchase document N | ru-RU: Номер документа приобретения|
 |purchaseDocumentDate|string(date)¦null|false|none|hy-AM: ա/թ. | en-US: Date | ru-RU: Дата|
 |vatCalculationType|string¦null|false|none|none|
@@ -36432,7 +37525,7 @@ This operation does not require authentication
 |technicalCertificate|string¦null|false|none|hy-AM: Տեխնիկական անձնագիր | en-US: Technical certificate | ru-RU: Тех. паспорт|
 |brand|string¦null|false|none|hy-AM: Մակնիշ | en-US: Brand | ru-RU: Марка|
 |briefDescription|string¦null|false|none|hy-AM: Համառոտ բնութագիր | en-US: Brief description | ru-RU: Краткое описание|
-|taxExportType|string¦null|false|none|hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
+|taxExportType|string¦null|false|none|hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
 |purchaseDocumentNumber|string¦null|false|none|hy-AM: Ձեռքբերման փաստաթղթի N | en-US: Purchase document N | ru-RU: Номер документа приобретения|
 |purchaseDocumentDate|string(date)¦null|false|none|hy-AM: Ձեռքբերման փաստաթղթի ա/թ | en-US: Purchase document date | ru-RU: Дата документа приобретения|
 
@@ -36670,10 +37763,10 @@ This operation does not require authentication
 |bookNumber|string¦null|false|none|hy-AM: Առաքողի գրանցման գրքի N | en-US: Distributor entries book N | ru-RU: N книги регистрации отправителя|
 |bookPage|integer(int32)|false|none|hy-AM: էջի N | en-US: page N | ru-RU: N страницы|
 |bookLine|integer(int32)|false|none|hy-AM: Տողի N | en-US: line N | ru-RU: N строки|
-|taxExportType|string¦null|false|none|hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
+|taxExportType|string¦null|false|none|hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
 |taxInvoiceSeries|string¦null|false|none|hy-AM: Սերիա | en-US: Serial | ru-RU: Серия|
 |taxInvoiceNumber|string¦null|false|none|hy-AM: Համար | en-US: Number | ru-RU: Номер|
-|submissionDate|string(date)¦null|false|none|hy-AM: Դուրս գրման ամսաթիվ | en-US: Submission date | ru-RU: От|
+|submissionDate|string(date)¦null|false|none|hy-AM: Դուրսգրման ամսաթիվ | en-US: Submission date | ru-RU: От|
 |comment|string¦null|false|none|hy-AM: Մեկնաբանություն | en-US: Comment | ru-RU: Комментарий|
 |vatCalculationType|string¦null|false|none|none|
 |dealType|string¦null|false|none|hy-AM: Գործարքի տեսակ | en-US: Deal type | ru-RU: Тип сделки|
@@ -36759,7 +37852,7 @@ This operation does not require authentication
 |documentNumber|string¦null|false|none|hy-AM: Փաստաթղթի N | en-US: Document N | ru-RU: Номер док.|
 |type|integer(int32)|false|none|hy-AM: Տեսակ | en-US: Type | ru-RU: Вид|
 |typeName|string¦null|false|none|hy-AM: Տեսակ | en-US: Type | ru-RU: Вид|
-|submissionDate|string(date)¦null|false|none|hy-AM: Դուրս գրման ամսաթիվ | en-US: Submission date | ru-RU: От|
+|submissionDate|string(date)¦null|false|none|hy-AM: Դուրսգրման ամսաթիվ | en-US: Submission date | ru-RU: От|
 |taxSerialNumber|string¦null|false|none|hy-AM: Սերիա և համար | en-US: Tax serial number | ru-RU: Серия и номер|
 |currency|string¦null|false|none|hy-AM: Արժույթ | en-US: Currency | ru-RU: Валюта|
 |amount|number(double)|false|none|hy-AM: Գումար | en-US: Amount | ru-RU: Сумма|
@@ -36773,7 +37866,7 @@ This operation does not require authentication
 |partnerTaxCode|string¦null|false|none|hy-AM: ՀՎՀՀ | en-US: Taxpayer’s ID | ru-RU: ИНН код|
 |partnerStatus|string¦null|false|none|hy-AM: Կարգավիճակ | en-US: Status | ru-RU: Статус|
 |comment|string¦null|false|none|hy-AM: Մեկնաբանություն | en-US: Comment | ru-RU: Комментарий|
-|taxExportType|string¦null|false|none|hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
+|taxExportType|string¦null|false|none|hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
 |userName|string¦null|false|none|hy-AM: Օգտագործող | en-US: User name | ru-RU: Пользователь|
 |lastChange|string(date-time)|false|none|hy-AM: Վերջին խմբագրման ամսաթիվ | en-US: Last modification date | ru-RU: Дата последнего изменения|
 
@@ -37560,10 +38653,10 @@ This operation does not require authentication
 |bookNumber|string¦null|false|none|hy-AM: Առաքողի գրանցման գրքի N | en-US: Distributor entries book N | ru-RU: N книги регистрации отправителя|
 |bookPage|integer(int32)|false|none|hy-AM: էջի N | en-US: page N | ru-RU: N страницы|
 |bookLine|integer(int32)|false|none|hy-AM: Տողի N | en-US: line N | ru-RU: N строки|
-|taxExportType|string¦null|false|none|hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
+|taxExportType|string¦null|false|none|hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
 |taxInvoiceSeries|string¦null|false|none|hy-AM: Սերիա | en-US: Serial | ru-RU: Серия|
 |taxInvoiceNumber|string¦null|false|none|hy-AM: Համար | en-US: Number | ru-RU: Номер|
-|submissionDate|string(date)¦null|false|none|hy-AM: Դուրս գրման ամսաթիվ | en-US: Submission date | ru-RU: От|
+|submissionDate|string(date)¦null|false|none|hy-AM: Դուրսգրման ամսաթիվ | en-US: Submission date | ru-RU: От|
 |transportationMethod|string¦null|false|none|hy-AM: Տեղափոխման եղանակ | en-US: Transportation method | ru-RU: Метод переноса|
 |vehicle|boolean|false|none|hy-AM: Ավտոտրանսպորտային միջոց | en-US: Vehicle | ru-RU: Транспортное средство|
 |brand|string¦null|false|none|hy-AM: Մակնիշ | en-US: Brand | ru-RU: Марка|
@@ -38019,7 +39112,7 @@ This operation does not require authentication
 |partnerCode|string¦null|false|none|hy-AM: Գործընկեր | en-US: Partner | ru-RU: Партнер|
 |currency|string¦null|false|none|hy-AM: Արժույթ | en-US: Currency | ru-RU: Валюта|
 |currencyAmount|number(double)|false|none|hy-AM: Գումար արժ. | en-US: Amount in curr. | ru-RU: Сумма в валюте|
-|amount|number(double)|false|none|hy-AM: Գումար ԱԴՄ-ով | en-US: Sum in AMD | ru-RU: Сумма в НДЕ|
+|amount|number(double)|false|none|hy-AM: Գումար ԱԴՄ-ով | en-US: Amount in AMD | ru-RU: Сумма в НДЕ|
 |receivedPrepaymentAccount|string¦null|false|none|hy-AM: Ստացված կանխավճարի հաշիվ | en-US: Received prepayment account | ru-RU: Счет авансов полученных|
 |customer|string¦null|false|none|hy-AM: Գնորդ | en-US: Customer | ru-RU: Покупатель|
 |printExpenseConfirmingCheck|boolean|false|none|hy-AM: Տպել ծախս հիմնավորող ՀԴՄԿ | en-US: Print expense confirming check | ru-RU: Печать чека ККМ подтвер. расходы|
@@ -38103,11 +39196,11 @@ This operation does not require authentication
 |vatAccount|string¦null|false|none|none|
 |analytic1|string¦null|false|none|hy-AM: Անալիտիկ խումբ 1 | en-US: Analytical dimension 1 | ru-RU: Аналитическая группа 1|
 |analytic2|string¦null|false|none|hy-AM: Անալիտիկ խումբ 2 | en-US: Analytical dimension 2 | ru-RU: Аналитическая группа 2|
-|taxExportType|string¦null|false|none|hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
+|taxExportType|string¦null|false|none|hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
 |purchaseDocumentNumber|string¦null|false|none|hy-AM: Ձեռքբերման փաստաթղթի N | en-US: Purchase document N | ru-RU: Номер документа приобретения|
 |purchaseDocumentDate|string(date)¦null|false|none|hy-AM: ա/թ. | en-US: Date | ru-RU: Дата|
 |comment|string¦null|false|none|hy-AM: Մեկնաբանություն | en-US: Comment | ru-RU: Комментарий|
-|overheadExpenseType|string¦null|false|none|hy-AM: Հավելյալ ծախսի ձեռք բերման տեսակ | en-US: Overhead expenses obtaining type | ru-RU: Вид приобретения дополнительного расхода|
+|overheadExpenseType|string¦null|false|none|hy-AM: Հավելյալ ծախսի ձեռքբերման տեսակ | en-US: Overhead expenses obtaining type | ru-RU: Вид приобретения дополнительного расхода|
 |vatCalculationType|string¦null|false|none|none|
 |includeVATInCost|boolean|false|none|hy-AM: Ներառել ԱԱՀ-ն ինքնարժեքի մեջ | en-US: Include VAT in cost | ru-RU: НДС включить в себестоимость|
 |vatInclusionMethod|string¦null|false|none|none|
@@ -38930,9 +40023,9 @@ This operation does not require authentication
 |analytic1|string¦null|false|none|hy-AM: Անալիտիկ խումբ 1 | en-US: Analytical dimension 1 | ru-RU: Аналитическая группа 1|
 |analytic2|string¦null|false|none|hy-AM: Անալիտիկ խումբ 2 | en-US: Analytical dimension 2 | ru-RU: Аналитическая группа 2|
 |selfInvoice|boolean|false|none|hy-AM: Ինքնահաշիվ | en-US: Self-invoice | ru-RU: Счет самому себе|
-|taxExportType|string¦null|false|none|hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
+|taxExportType|string¦null|false|none|hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
 |purchaseDocumentNumber|string¦null|false|none|hy-AM: Ձեռքբերման փաստաթղթի N | en-US: Purchase document N | ru-RU: Номер документа приобретения|
-|submissionDate|string(date)¦null|false|none|hy-AM: Դուրս գրման ամսաթիվ | en-US: Submission date | ru-RU: От|
+|submissionDate|string(date)¦null|false|none|hy-AM: Դուրսգրման ամսաթիվ | en-US: Submission date | ru-RU: От|
 |comment|string¦null|false|none|hy-AM: Մեկնաբանություն | en-US: Comment | ru-RU: Комментарий|
 |purchasingType|string¦null|false|none|hy-AM: Ծառայության ձեռքբերման տեսակ | en-US: Service purchasing type | ru-RU: Вид приобретения услуги|
 |vatCalculationType|string¦null|false|none|none|
@@ -39103,10 +40196,10 @@ This operation does not require authentication
 |nonCashTransactionAccount|string¦null|false|none|hy-AM: Անկանխիկ գործարքների հաշիվ | en-US: Non-cash transaction’s account | ru-RU: Счет безналичных расчетов|
 |analytic1|string¦null|false|none|hy-AM: Անալիտիկ խումբ 1 | en-US: Analytical dimension 1 | ru-RU: Аналитическая группа 1|
 |analytic2|string¦null|false|none|hy-AM: Անալիտիկ խումբ 2 | en-US: Analytical dimension 2 | ru-RU: Аналитическая группа 2|
-|taxExportType|string¦null|false|none|hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
+|taxExportType|string¦null|false|none|hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
 |taxInvoiceSeries|string¦null|false|none|hy-AM: Սերիա | en-US: Serial | ru-RU: Серия|
 |taxInvoiceNumber|string¦null|false|none|hy-AM: Համար | en-US: Number | ru-RU: Номер|
-|submissionDate|string(date)¦null|false|none|hy-AM: Դուրս գրման ամսաթիվ | en-US: Submission date | ru-RU: От|
+|submissionDate|string(date)¦null|false|none|hy-AM: Դուրսգրման ամսաթիվ | en-US: Submission date | ru-RU: От|
 |comment|string¦null|false|none|hy-AM: Մեկնաբանություն | en-US: Comment | ru-RU: Комментарий|
 |vatCalculationType|string¦null|false|none|none|
 |dealType|string¦null|false|none|hy-AM: Գործարքի տեսակ | en-US: Deal type | ru-RU: Тип сделки|
@@ -39335,11 +40428,11 @@ This operation does not require authentication
 |analytic2|string¦null|false|none|hy-AM: Անալիտիկ խումբ 2 | en-US: Analytical dimension 2 | ru-RU: Аналитическая группа 2|
 |baseTaxInvoiceSeries|string¦null|false|none|hy-AM: Հիմք սերիա | en-US: Base serial | ru-RU: Основание серия|
 |baseTaxInvoiceNumber|string¦null|false|none|hy-AM: Հիմք սերիա և համար | en-US: Base serial number | ru-RU: Основание серия-номер|
-|baseSubmissionDate|string(date)¦null|false|none|hy-AM: Հիմք դուրս գրման ա/թ | en-US: Base submission date | ru-RU: Основание дата выписки|
-|taxExportType|string¦null|false|none|hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
+|baseSubmissionDate|string(date)¦null|false|none|hy-AM: Հիմք դուրսգրման ա/թ | en-US: Base submission date | ru-RU: Основание дата выписки|
+|taxExportType|string¦null|false|none|hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
 |taxInvoiceSeries|string¦null|false|none|hy-AM: Սերիա | en-US: Serial | ru-RU: Серия|
 |taxInvoiceNumber|string¦null|false|none|hy-AM: Համար | en-US: Number | ru-RU: Номер|
-|submissionDate|string(date)¦null|false|none|hy-AM: Դուրս գրման ամսաթիվ | en-US: Submission date | ru-RU: От|
+|submissionDate|string(date)¦null|false|none|hy-AM: Դուրսգրման ամսաթիվ | en-US: Submission date | ru-RU: От|
 |comment|string¦null|false|none|hy-AM: Մեկնաբանություն | en-US: Comment | ru-RU: Комментарий|
 |vatCalculationType|string¦null|false|none|none|
 |dealType|string¦null|false|none|hy-AM: Գործարքի տեսակ | en-US: Deal type | ru-RU: Тип сделки|
@@ -39533,7 +40626,7 @@ This operation does not require authentication
 |comment|string¦null|false|none|hy-AM: Մեկնաբանություն | en-US: Comment | ru-RU: Комментарий|
 |baseTaxInvoiceSeries|string¦null|false|none|hy-AM: Հիմք սերիա | en-US: Base serial | ru-RU: Основание серия|
 |baseTaxInvoiceNumber|string¦null|false|none|hy-AM: Հիմք սերիա և համար | en-US: Base serial number | ru-RU: Основание серия-номер|
-|baseSubmissionDate|string(date)¦null|false|none|hy-AM: Հիմք դուրս գրման ա/թ | en-US: Base submission date | ru-RU: Основание дата выписки|
+|baseSubmissionDate|string(date)¦null|false|none|hy-AM: Հիմք դուրսգրման ա/թ | en-US: Base submission date | ru-RU: Основание дата выписки|
 |vatCalculationType|string¦null|false|none|none|
 |vatIncludedInCost|boolean¦null|false|none|none|
 |storage|string¦null|false|none|hy-AM: Պահեստ | en-US: Storage | ru-RU: Склад|
@@ -40181,7 +41274,7 @@ This operation does not require authentication
 |prepaymentAccount|string¦null|false|none|hy-AM: Տրված կանխավճարի հաշիվ | en-US: Prepayment account | ru-RU: Счет авансов выданных|
 |analytic1|string¦null|false|none|hy-AM: Անալիտիկ խումբ 1 | en-US: Analytical dimension 1 | ru-RU: Аналитическая группа 1|
 |analytic2|string¦null|false|none|hy-AM: Անալիտիկ խումբ 2 | en-US: Analytical dimension 2 | ru-RU: Аналитическая группа 2|
-|taxExportType|string¦null|false|none|hy-AM: Դուրս գրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
+|taxExportType|string¦null|false|none|hy-AM: Դուրսգրման եղանակ | en-US: Electronic/Paper | ru-RU: Метод выписки|
 |purchaseDocumentNumber|string¦null|false|none|hy-AM: Ձեռքբերման փաստաթղթի N | en-US: Purchase document N | ru-RU: Номер документа приобретения|
 |purchaseDocumentDate|string(date)¦null|false|none|hy-AM: ա/թ. | en-US: Date | ru-RU: Дата|
 |comment|string¦null|false|none|hy-AM: Մեկնաբանություն | en-US: Comment | ru-RU: Комментарий|
