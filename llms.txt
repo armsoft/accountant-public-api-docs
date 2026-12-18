@@ -81,6 +81,13 @@
 - PUT /accountant/v1/directories/materialsgroups/{code}
 - DELETE /accountant/v1/directories/materialsgroups/{code}
 
+### Settlement Accounts
+- GET /accountant/v1/directories/settlementaccounts (optional query currency)
+- GET /accountant/v1/directories/settlementaccounts/{code}
+- POST /accountant/v1/directories/settlementaccounts
+- PUT /accountant/v1/directories/settlementaccounts/{code}
+- DELETE /accountant/v1/directories/settlementaccounts/{code}
+
 ### Documents (POST create, GET/PUT/DELETE by {isn})
 - /accountant/v1/documents/invoice
 - /accountant/v1/documents/retailsale
@@ -100,6 +107,7 @@
 - /accountant/v1/documents/noncashprepayment
 - /accountant/v1/documents/returnfromcustomer
 - /accountant/v1/documents/returntosupplier
+- /accountant/v1/documents/currencyconversion
 
 ### Document transactions (POST, body { "documentISNs": [...] })
 - /accountant/v1/documents/generatetransactions
@@ -133,11 +141,11 @@
 - Responses include `id` (UUID) and `hasMore` fields
 - Fetch next page: POST to `/nextpage` (directories use `/list/nextpage`) with `{ "id": "...", "close": false }`
 - Close context early: POST with `{ "id": "...", "close": true }`
-- `GET /directories/storages` and `GET /directories/materialsgroups` are not paginated
+- `GET /directories/storages`, `GET /directories/materialsgroups` and `GET /directories/settlementaccounts` are not paginated
 
 ## Key Concepts
 - Directory records are identified by a string `code`; documents are identified by an `isn` (UUID) returned on create
-- Directory list calls are POST with a filter object; Storages and Materials Groups are the only GET lists
+- Directory list calls are POST with a filter object; Storages, Materials Groups and Settlement Accounts are the only GET lists
 - Every schema property carries its hy-AM / en-US / ru-RU label in its OpenAPI `description`
 - Error responses: `{ "message": "...", "fieldName": "...", "errorCode": "..." }`
 - Swagger UI: https://api.armsoft.am/accountant/swagger/index.html

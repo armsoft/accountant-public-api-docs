@@ -10,10 +10,12 @@ Client wrappers:
 - [`EmployeesClient.cs`](EmployeesClient.cs)
 - [`StoragesClient.cs`](StoragesClient.cs)
 - [`MaterialsGroupsClient.cs`](MaterialsGroupsClient.cs)
+- [`SettlementAccountsClient.cs`](SettlementAccountsClient.cs)
 
 Per-operation examples live in the sub-folders:
 [`partners/`](partners/), [`materials/`](materials/), [`services/`](services/),
-[`employees/`](employees/), [`storages/`](storages/), [`materialsgroups/`](materialsgroups/).
+[`employees/`](employees/), [`storages/`](storages/), [`materialsgroups/`](materialsgroups/),
+[`settlementaccounts/`](settlementaccounts/).
 
 All four paginated directories share the same shape, so the same code works for each of them —
 only the client class and the filter object change.

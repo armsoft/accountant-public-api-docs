@@ -4,6 +4,44 @@
 
 All notable changes to the ArmSoft SME Accountant Public API are documented here.
 
+## [1.5.0] - 2026-12-18
+
+Matches the specification served at `https://api.armsoft.am/accountant/swagger/v1/swagger.json`
+— 93 paths and 103 schemas.
+
+### Added
+
+#### Directories API
+- Settlement Accounts (`/v1/directories/settlementaccounts`) - the company's own bank accounts,
+  with list, get, create, update and delete calls. The list is a plain `GET` that returns every
+  account (closed ones included) without paging; the optional `currency` query parameter returns
+  only the accounts in that currency. Saving an account with `default: true` makes it the
+  company's only default account. New `SettlementAccount` schema. The list and get calls are
+  reachable with a limited-access API key.
+
+#### Documents API
+- Currency Conversion (`/v1/documents/currencyconversion`) - an amount in one currency converted
+  into another. Send either `debitAmount` or `creditAmount` and the other one is calculated; the
+  exchange rates are read-only and taken from the exchange rates directory for the document date
+  (or the day before with `previousDayExchangeRate`); the transit, gains and losses accounts
+  default to the Accountant settings. New `CurrencyConversion` schema. The get call is reachable
+  with a limited-access API key.
+
+#### Examples
+- C# `SettlementAccountsClient.cs` with list, get, create, update and delete examples in
+  `settlementaccounts/`; `create-currencyconversion.cs`.
+
+### Changed
+- Online documentation link for `accruedvacationdayscalculation` (and its `/nextpage` page) now
+  points to its own topic `rest_api_accruedvacationdayscalculation.htm` (was the Reports section
+  page).
+- `swagger.json` and the generated `docs/api-reference.md` re-synced from the live specification.
+- The directory and document indexes, the authentication guide's limited-access table,
+  `docs/pagination.md`, `README.md`, `docs/index.md`, `llms.txt` and `llms-full.txt` list the new
+  endpoints.
+
+---
+
 ## [1.4.0] - 2026-12-09
 
 Matches the specification served at `https://api.armsoft.am/accountant/swagger/v1/swagger.json`

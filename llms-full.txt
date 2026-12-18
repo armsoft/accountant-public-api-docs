@@ -84,8 +84,8 @@ To stop paginating early:
 { "id": "uuid-from-previous-response", "close": true }
 ```
 
-`GET /directories/storages` and `GET /directories/materialsgroups` return their full array and
-are not paginated.
+`GET /directories/storages`, `GET /directories/materialsgroups` and
+`GET /directories/settlementaccounts` return their full array and are not paginated.
 
 ---
 
@@ -177,6 +177,17 @@ Materials groups also come back as a full list from a plain GET:
 - `PUT /accountant/v1/directories/materialsgroups/{code}`
 - `DELETE /accountant/v1/directories/materialsgroups/{code}`
 
+### Settlement Accounts
+
+The company's own bank accounts, also a full list from a plain GET (optionally filtered by
+currency):
+
+- `GET /accountant/v1/directories/settlementaccounts?currency=USD` → array of `SettlementAccount`
+- `GET /accountant/v1/directories/settlementaccounts/{code}`
+- `POST /accountant/v1/directories/settlementaccounts`
+- `PUT /accountant/v1/directories/settlementaccounts/{code}`
+- `DELETE /accountant/v1/directories/settlementaccounts/{code}`
+
 ---
 
 ## Documents
@@ -185,7 +196,7 @@ Each document type exposes four calls. `{document}` is one of `invoice`, `retail
 `transferinvoice`, `memorialorder`, `paymentorder`, `storageinputorder`, `storageoutputorder`,
 `materialsmovement`, `materialskitting`, `overheadexpenseallocation`, `receivedservice`,
 `fixedassetacquisition`, `fixedassetdisposalact`, `cashinputorder`, `cashoutputorder`,
-`noncashprepayment`, `returnfromcustomer`, `returntosupplier`.
+`noncashprepayment`, `returnfromcustomer`, `returntosupplier`, `currencyconversion`.
 
 - `POST /accountant/v1/documents/{document}` — create, returns `201 Created` with the `isn`
 - `GET /accountant/v1/documents/{document}/{isn}` — read
@@ -198,7 +209,8 @@ name depends on the document: `itemList` (invoice, retail sale, transfer invoice
 return to supplier),
 `kitComponents` (materials kitting), `transactionsList` (memorial order),
 `servicesList` (received service), `inventoriesList` (fixed asset disposal act). Payment orders,
-cash input/output orders, non-cash prepayments and fixed asset acquisition have no row list.
+cash input/output orders, non-cash prepayments, currency conversions and fixed asset acquisition
+have no row list.
 
 Transactions of existing documents, of any type:
 

@@ -18,7 +18,7 @@ parameter object, returns paginated rows, and has a matching `/nextpage` call.
 - [Calculated Data Online docs](https://online.armsoft.am/acc7/rest_api_reports_calculateddata.htm)
 - [Sales Journal Online docs](https://online.armsoft.am/acc7/rest_api_salesjournal.htm)
 - [Fixed Assets Card Online docs](https://online.armsoft.am/acc7/rest_api_reports.htm)
-- [Accrued Vacation Days Calculation Online docs](https://online.armsoft.am/acc7/rest_api_reports.htm)
+- [Accrued Vacation Days Calculation Online docs](https://online.armsoft.am/acc7/rest_api_accruedvacationdayscalculation.htm)
 
 ## Endpoints
 

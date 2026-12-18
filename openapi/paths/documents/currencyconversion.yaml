@@ -1,0 +1,18 @@
+/documents/currencyconversion:
+  post:
+    tags: [CurrencyConversion]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/documents/CurrencyConversion.yaml"
+    responses:
+      '201':
+        description: Created
+        content:
+          application/json:
+            schema:
+              $ref: "../../components/schemas/documents/CurrencyConversion.yaml"
+      '401':
+        $ref: "../../components/responses/Unauthorized.yaml"

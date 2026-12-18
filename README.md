@@ -13,8 +13,8 @@ Official documentation for the ArmSoft Accountant Public API.
 
 The ArmSoft Accountant Public API provides programmatic access to:
 
-- **Directories**: Partners, materials, services, employees, storages and materials groups
-- **Documents**: Invoices, retail sales, transfer invoices, memorial orders, payment orders, storage input/output orders, materials movement, materials kitting, overhead expense allocation, received services, fixed asset acquisition and disposal, cash input/output orders, non-cash prepayments, returns from customers and returns to suppliers; generating and deleting document transactions
+- **Directories**: Partners, materials, services, employees, storages, materials groups and settlement accounts
+- **Documents**: Invoices, retail sales, transfer invoices, memorial orders, payment orders, storage input/output orders, materials movement, materials kitting, overhead expense allocation, received services, fixed asset acquisition and disposal, cash input/output orders, non-cash prepayments, returns from customers, returns to suppliers and currency conversions; generating and deleting document transactions
 - **Journals**: All documents, invoices, ECR checks
 - **Reports**: Accounts balances and turnover, transactions, partners balances and transactions, materials balances and operations, purchases, sales journal, fixed assets card, accrued vacation days calculation
 - **Multi-language Support**: Armenian (hy-AM), English (en-US), Russian (ru-RU)
@@ -145,6 +145,16 @@ Current version: **v1**
 | PUT | `/directories/materialsgroups/{code}` | Update materials group |
 | DELETE | `/directories/materialsgroups/{code}` | Delete materials group |
 
+### Settlement Accounts Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/directories/settlementaccounts` | Get all settlement accounts (optional `?currency=USD` filters by currency) |
+| GET | `/directories/settlementaccounts/{code}` | Get settlement account by code |
+| POST | `/directories/settlementaccounts` | Create new settlement account |
+| PUT | `/directories/settlementaccounts/{code}` | Update settlement account |
+| DELETE | `/directories/settlementaccounts/{code}` | Delete settlement account |
+
 ### Documents Endpoints
 
 Every document type supports the same four calls.
@@ -176,6 +186,7 @@ Every document type supports the same four calls.
 | Non-cash Prepayment | `noncashprepayment` | [noncashprepayment.md](docs/api/documents/noncashprepayment.md) |
 | Return From Customer | `returnfromcustomer` | [returnfromcustomer.md](docs/api/documents/returnfromcustomer.md) |
 | Return To Supplier | `returntosupplier` | [returntosupplier.md](docs/api/documents/returntosupplier.md) |
+| Currency Conversion | `currencyconversion` | [currencyconversion.md](docs/api/documents/currencyconversion.md) |
 
 Transactions of existing documents, of any type ([transactions.md](docs/api/documents/transactions.md)):
 
@@ -239,7 +250,7 @@ Transactions of existing documents, of any type ([transactions.md](docs/api/docu
 | [Getting Started](docs/getting-started.md) | Installation and setup guide |
 | [Authentication](docs/authentication.md) | API key authentication details |
 | [API Reference](docs/api/README.md) | Complete endpoint documentation |
-| [Directories API](docs/api/directories/README.md) | Partners, materials, services, employees, storages, materials groups |
+| [Directories API](docs/api/directories/README.md) | Partners, materials, services, employees, storages, materials groups, settlement accounts |
 | [Documents API](docs/api/documents/README.md) | Accounting document endpoints |
 | [Journals API](docs/api/journals/README.md) | Journal endpoints |
 | [Reports API](docs/api/reports/README.md) | Report endpoints |

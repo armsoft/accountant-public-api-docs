@@ -86,6 +86,8 @@ API keys with restricted permissions are limited to the following endpoints:
 | GET | `/directories/storages/{code}` | Get storage by code |
 | GET | `/directories/materialsgroups` | Get all materials groups |
 | GET | `/directories/materialsgroups/{code}` | Get materials group by code |
+| GET | `/directories/settlementaccounts` | Get all settlement accounts |
+| GET | `/directories/settlementaccounts/{code}` | Get settlement account by code |
 
 #### Documents (Read Only)
 
@@ -109,6 +111,7 @@ API keys with restricted permissions are limited to the following endpoints:
 | GET | `/documents/noncashprepayment/{isn}` | Get non-cash prepayment by ISN |
 | GET | `/documents/returnfromcustomer/{isn}` | Get return from customer by ISN |
 | GET | `/documents/returntosupplier/{isn}` | Get return to supplier by ISN |
+| GET | `/documents/currencyconversion/{isn}` | Get currency conversion by ISN |
 
 #### Journals
 

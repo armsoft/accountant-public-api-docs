@@ -28,6 +28,8 @@ tags:
     description: Storage directory endpoints
   - name: MaterialsGroups
     description: Materials group directory endpoints
+  - name: SettlementAccounts
+    description: Settlement account directory endpoints
   - name: Invoice
     description: Invoice document endpoints
   - name: RetailSale
@@ -64,6 +66,8 @@ tags:
     description: Return from customer document endpoints
   - name: ReturnToSupplier
     description: Return to supplier document endpoints
+  - name: CurrencyConversion
+    description: Currency conversion document endpoints
   - name: DocumentTransactions
     description: Generate or delete the transactions of existing documents
   - name: Journals
@@ -120,6 +124,11 @@ paths:
     $ref: ./paths/directories/materialsgroups.yaml#/~1directories~1materialsgroups
   /directories/materialsgroups/{code}:
     $ref: ./paths/directories/materialsgroups_{code}.yaml#/~1directories~1materialsgroups~1{code}
+  # Directories - Settlement Accounts
+  /directories/settlementaccounts:
+    $ref: ./paths/directories/settlementaccounts.yaml#/~1directories~1settlementaccounts
+  /directories/settlementaccounts/{code}:
+    $ref: ./paths/directories/settlementaccounts_{code}.yaml#/~1directories~1settlementaccounts~1{code}
   # Documents - Invoice
   /documents/invoice:
     $ref: ./paths/documents/invoice.yaml#/~1documents~1invoice
@@ -210,6 +219,11 @@ paths:
     $ref: ./paths/documents/returntosupplier.yaml#/~1documents~1returntosupplier
   /documents/returntosupplier/{isn}:
     $ref: ./paths/documents/returntosupplier_{isn}.yaml#/~1documents~1returntosupplier~1{isn}
+  # Documents - Currency Conversion
+  /documents/currencyconversion:
+    $ref: ./paths/documents/currencyconversion.yaml#/~1documents~1currencyconversion
+  /documents/currencyconversion/{isn}:
+    $ref: ./paths/documents/currencyconversion_{isn}.yaml#/~1documents~1currencyconversion~1{isn}
   # Documents - Transactions
   /documents/generatetransactions:
     $ref: ./paths/documents/transactions.yaml#/~1documents~1generatetransactions
@@ -346,6 +360,9 @@ components:
     # Directories - Materials Groups
     MaterialsGroup:
       $ref: ./components/schemas/directories/MaterialsGroup.yaml
+    # Directories - Settlement Accounts
+    SettlementAccount:
+      $ref: ./components/schemas/directories/SettlementAccount.yaml
     # Documents
     Invoice:
       $ref: ./components/schemas/documents/Invoice.yaml
@@ -409,6 +426,8 @@ components:
       $ref: ./components/schemas/documents/ReturnToSupplier.yaml
     ReturnToSupplierSpecificationRow:
       $ref: ./components/schemas/documents/ReturnToSupplierSpecificationRow.yaml
+    CurrencyConversion:
+      $ref: ./components/schemas/documents/CurrencyConversion.yaml
     # Documents - Transactions
     DocumentTransactionsRequest:
       $ref: ./components/schemas/documents/DocumentTransactionsRequest.yaml

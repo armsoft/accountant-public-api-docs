@@ -24,6 +24,7 @@ Document endpoints create and maintain accounting documents in the ArmSoft SME A
 - [Non-cash Prepayment](https://online.armsoft.am/acc7/rest_api_noncashprepayment.htm)
 - [Return From Customer](https://online.armsoft.am/acc7/rest_api_returnfromcustomer.htm)
 - [Return To Supplier](https://online.armsoft.am/acc7/rest_api_returntosupplier.htm)
+- [Currency Conversion](https://online.armsoft.am/acc7/rest_api_currencyconversion.htm)
 - [Generate / Delete Transactions](https://online.armsoft.am/acc7/rest_api_documents.htm)
 
 ## Endpoints
@@ -46,6 +47,7 @@ Document endpoints create and maintain accounting documents in the ArmSoft SME A
 - [Non-cash Prepayment](noncashprepayment.md)
 - [Return From Customer](returnfromcustomer.md)
 - [Return To Supplier](returntosupplier.md)
+- [Currency Conversion](currencyconversion.md)
 - [Generate / Delete Transactions](transactions.md)
 
 ## Overview
@@ -70,6 +72,7 @@ Document endpoints create and maintain accounting documents in the ArmSoft SME A
 | [Non-cash Prepayment](noncashprepayment.md) | `/v1/documents/noncashprepayment` | Non-cash (card) prepayments received from a customer | Published |
 | [Return From Customer](returnfromcustomer.md) | `/v1/documents/returnfromcustomer` | Goods, services or fixed assets returned by a customer | Published |
 | [Return To Supplier](returntosupplier.md) | `/v1/documents/returntosupplier` | Materials returned to a supplier | Published |
+| [Currency Conversion](currencyconversion.md) | `/v1/documents/currencyconversion` | An amount in one currency converted into another | Published |
 
 ## Common shape
 

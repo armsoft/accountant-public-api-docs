@@ -1,6 +1,6 @@
 # Reports - Accrued Vacation Days Calculation (Next Page)
 
-🔗 [Online documentation](https://online.armsoft.am/acc7/rest_api_reports.htm)
+🔗 [Online documentation](https://online.armsoft.am/acc7/rest_api_accruedvacationdayscalculation.htm)
 
 ## Description
 

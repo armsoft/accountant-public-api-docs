@@ -1,0 +1,37 @@
+/directories/settlementaccounts:
+  get:
+    tags: [SettlementAccounts]
+    parameters:
+      - name: currency
+        in: query
+        required: false
+        schema:
+          type: string
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "../../components/schemas/directories/SettlementAccount.yaml"
+      '401':
+        $ref: "../../components/responses/Unauthorized.yaml"
+  post:
+    tags: [SettlementAccounts]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/directories/SettlementAccount.yaml"
+    responses:
+      '201':
+        description: Created
+        content:
+          application/json:
+            schema:
+              $ref: "../../components/schemas/directories/SettlementAccount.yaml"
+      '401':
+        $ref: "../../components/responses/Unauthorized.yaml"

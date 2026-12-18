@@ -12,6 +12,7 @@ This section contains endpoint-level documentation for the ArmSoft SME Accountan
 - [Employees](directories/employees/README.md)
 - [Storages](directories/storages/README.md)
 - [Materials Groups](directories/materialsgroups/README.md)
+- [Settlement Accounts](directories/settlementaccounts/README.md)
 
 ## Document types
 

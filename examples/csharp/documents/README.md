@@ -24,6 +24,7 @@ Create examples:
 - [`create-noncashprepayment.cs`](create-noncashprepayment.cs) — Non-cash Prepayment
 - [`create-returnfromcustomer.cs`](create-returnfromcustomer.cs) — Return From Customer
 - [`create-returntosupplier.cs`](create-returntosupplier.cs) — Return To Supplier
+- [`create-currencyconversion.cs`](create-currencyconversion.cs) — Currency Conversion
 
 Read / update / delete:
 
