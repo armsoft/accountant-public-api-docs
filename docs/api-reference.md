@@ -1781,6 +1781,1015 @@ To perform this operation, you must be authenticated by means of one of the foll
 API Key
 </aside>
 
+<h1 id="accountant-public-api-currencyconversion">CurrencyConversion</h1>
+
+## get__v1_documents_currencyconversion_{isn}
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /accountant/v1/documents/currencyconversion/{isn} \
+  -H 'Accept: text/plain' \
+  -H 'Accept-Language: hy-AM' \
+  -H 'apiKey: API_KEY'
+
+```
+
+```http
+GET /accountant/v1/documents/currencyconversion/{isn} HTTP/1.1
+
+Accept: text/plain
+Accept-Language: hy-AM
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'text/plain',
+  'Accept-Language':'hy-AM',
+  'apiKey':'API_KEY'
+};
+
+fetch('/accountant/v1/documents/currencyconversion/{isn}',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'text/plain',
+  'Accept-Language' => 'hy-AM',
+  'apiKey' => 'API_KEY'
+}
+
+result = RestClient.get '/accountant/v1/documents/currencyconversion/{isn}',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'text/plain',
+  'Accept-Language': 'hy-AM',
+  'apiKey': 'API_KEY'
+}
+
+r = requests.get('/accountant/v1/documents/currencyconversion/{isn}', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'text/plain',
+    'Accept-Language' => 'hy-AM',
+    'apiKey' => 'API_KEY',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/accountant/v1/documents/currencyconversion/{isn}', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/accountant/v1/documents/currencyconversion/{isn}");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"text/plain"},
+        "Accept-Language": []string{"hy-AM"},
+        "apiKey": []string{"API_KEY"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/accountant/v1/documents/currencyconversion/{isn}", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /v1/documents/currencyconversion/{isn}`
+
+<h3 id="get__v1_documents_currencyconversion_{isn}-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|isn|path|string(uuid)|true|none|
+|Accept-Language|header|string|false|Request culture (hy-AM, en-US, ru-RU)|
+
+> Example responses
+
+> 200 Response
+
+```
+{"isn":"13a02e4e-9f55-416a-842c-b67b097485f4","date":"2019-08-24","documentNumber":"string","state":0,"debitCurrency":"string","debitAccount":"string","debitPartnerCode":"string","debitAnalytic1":"string","debitAnalytic2":"string","debitAmount":0.1,"debitExchangeRate":0.1,"debitExchangeRateBase":0.1,"creditCurrency":"string","creditAccount":"string","creditPartnerCode":"string","creditAnalytic1":"string","creditAnalytic2":"string","creditAmount":0.1,"creditExchangeRate":0.1,"creditExchangeRateBase":0.1,"transitAccount":"string","transitPartnerCode":"string","transitAnalytic1":"string","transitAnalytic2":"string","incomeAccount":"string","incomePartnerCode":"string","incomeAnalytic1":"string","incomeAnalytic2":"string","expenseAccount":"string","expensePartnerCode":"string","expenseAnalytic1":"string","expenseAnalytic2":"string","roundingDegree":0,"previousDayExchangeRate":true,"comment":"string","amount":0.1}
+```
+
+```json
+{
+  "isn": "13a02e4e-9f55-416a-842c-b67b097485f4",
+  "date": "2019-08-24",
+  "documentNumber": "string",
+  "state": 0,
+  "debitCurrency": "string",
+  "debitAccount": "string",
+  "debitPartnerCode": "string",
+  "debitAnalytic1": "string",
+  "debitAnalytic2": "string",
+  "debitAmount": 0.1,
+  "debitExchangeRate": 0.1,
+  "debitExchangeRateBase": 0.1,
+  "creditCurrency": "string",
+  "creditAccount": "string",
+  "creditPartnerCode": "string",
+  "creditAnalytic1": "string",
+  "creditAnalytic2": "string",
+  "creditAmount": 0.1,
+  "creditExchangeRate": 0.1,
+  "creditExchangeRateBase": 0.1,
+  "transitAccount": "string",
+  "transitPartnerCode": "string",
+  "transitAnalytic1": "string",
+  "transitAnalytic2": "string",
+  "incomeAccount": "string",
+  "incomePartnerCode": "string",
+  "incomeAnalytic1": "string",
+  "incomeAnalytic2": "string",
+  "expenseAccount": "string",
+  "expensePartnerCode": "string",
+  "expenseAnalytic1": "string",
+  "expenseAnalytic2": "string",
+  "roundingDegree": 0,
+  "previousDayExchangeRate": true,
+  "comment": "string",
+  "amount": 0.1
+}
+```
+
+<h3 id="get__v1_documents_currencyconversion_{isn}-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[CurrencyConversion](#schemacurrencyconversion)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Unauthorized|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+API Key
+</aside>
+
+## put__v1_documents_currencyconversion_{isn}
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PUT /accountant/v1/documents/currencyconversion/{isn} \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: text/plain' \
+  -H 'Accept-Language: hy-AM' \
+  -H 'apiKey: API_KEY'
+
+```
+
+```http
+PUT /accountant/v1/documents/currencyconversion/{isn} HTTP/1.1
+
+Content-Type: application/json
+Accept: text/plain
+Accept-Language: hy-AM
+
+```
+
+```javascript
+const inputBody = '{
+  "isn": "13a02e4e-9f55-416a-842c-b67b097485f4",
+  "date": "2019-08-24",
+  "documentNumber": "string",
+  "state": 0,
+  "debitCurrency": "string",
+  "debitAccount": "string",
+  "debitPartnerCode": "string",
+  "debitAnalytic1": "string",
+  "debitAnalytic2": "string",
+  "debitAmount": 0.1,
+  "debitExchangeRate": 0.1,
+  "debitExchangeRateBase": 0.1,
+  "creditCurrency": "string",
+  "creditAccount": "string",
+  "creditPartnerCode": "string",
+  "creditAnalytic1": "string",
+  "creditAnalytic2": "string",
+  "creditAmount": 0.1,
+  "creditExchangeRate": 0.1,
+  "creditExchangeRateBase": 0.1,
+  "transitAccount": "string",
+  "transitPartnerCode": "string",
+  "transitAnalytic1": "string",
+  "transitAnalytic2": "string",
+  "incomeAccount": "string",
+  "incomePartnerCode": "string",
+  "incomeAnalytic1": "string",
+  "incomeAnalytic2": "string",
+  "expenseAccount": "string",
+  "expensePartnerCode": "string",
+  "expenseAnalytic1": "string",
+  "expenseAnalytic2": "string",
+  "roundingDegree": 0,
+  "previousDayExchangeRate": true,
+  "comment": "string",
+  "amount": 0.1
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'text/plain',
+  'Accept-Language':'hy-AM',
+  'apiKey':'API_KEY'
+};
+
+fetch('/accountant/v1/documents/currencyconversion/{isn}',
+{
+  method: 'PUT',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'text/plain',
+  'Accept-Language' => 'hy-AM',
+  'apiKey' => 'API_KEY'
+}
+
+result = RestClient.put '/accountant/v1/documents/currencyconversion/{isn}',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'text/plain',
+  'Accept-Language': 'hy-AM',
+  'apiKey': 'API_KEY'
+}
+
+r = requests.put('/accountant/v1/documents/currencyconversion/{isn}', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'text/plain',
+    'Accept-Language' => 'hy-AM',
+    'apiKey' => 'API_KEY',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PUT','/accountant/v1/documents/currencyconversion/{isn}', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/accountant/v1/documents/currencyconversion/{isn}");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PUT");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"text/plain"},
+        "Accept-Language": []string{"hy-AM"},
+        "apiKey": []string{"API_KEY"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PUT", "/accountant/v1/documents/currencyconversion/{isn}", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`PUT /v1/documents/currencyconversion/{isn}`
+
+> Body parameter
+
+```json
+{
+  "isn": "13a02e4e-9f55-416a-842c-b67b097485f4",
+  "date": "2019-08-24",
+  "documentNumber": "string",
+  "state": 0,
+  "debitCurrency": "string",
+  "debitAccount": "string",
+  "debitPartnerCode": "string",
+  "debitAnalytic1": "string",
+  "debitAnalytic2": "string",
+  "debitAmount": 0.1,
+  "debitExchangeRate": 0.1,
+  "debitExchangeRateBase": 0.1,
+  "creditCurrency": "string",
+  "creditAccount": "string",
+  "creditPartnerCode": "string",
+  "creditAnalytic1": "string",
+  "creditAnalytic2": "string",
+  "creditAmount": 0.1,
+  "creditExchangeRate": 0.1,
+  "creditExchangeRateBase": 0.1,
+  "transitAccount": "string",
+  "transitPartnerCode": "string",
+  "transitAnalytic1": "string",
+  "transitAnalytic2": "string",
+  "incomeAccount": "string",
+  "incomePartnerCode": "string",
+  "incomeAnalytic1": "string",
+  "incomeAnalytic2": "string",
+  "expenseAccount": "string",
+  "expensePartnerCode": "string",
+  "expenseAnalytic1": "string",
+  "expenseAnalytic2": "string",
+  "roundingDegree": 0,
+  "previousDayExchangeRate": true,
+  "comment": "string",
+  "amount": 0.1
+}
+```
+
+<h3 id="put__v1_documents_currencyconversion_{isn}-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|isn|path|string(uuid)|true|none|
+|Accept-Language|header|string|false|Request culture (hy-AM, en-US, ru-RU)|
+|body|body|[CurrencyConversion](#schemacurrencyconversion)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```
+{"isn":"13a02e4e-9f55-416a-842c-b67b097485f4","date":"2019-08-24","documentNumber":"string","state":0,"debitCurrency":"string","debitAccount":"string","debitPartnerCode":"string","debitAnalytic1":"string","debitAnalytic2":"string","debitAmount":0.1,"debitExchangeRate":0.1,"debitExchangeRateBase":0.1,"creditCurrency":"string","creditAccount":"string","creditPartnerCode":"string","creditAnalytic1":"string","creditAnalytic2":"string","creditAmount":0.1,"creditExchangeRate":0.1,"creditExchangeRateBase":0.1,"transitAccount":"string","transitPartnerCode":"string","transitAnalytic1":"string","transitAnalytic2":"string","incomeAccount":"string","incomePartnerCode":"string","incomeAnalytic1":"string","incomeAnalytic2":"string","expenseAccount":"string","expensePartnerCode":"string","expenseAnalytic1":"string","expenseAnalytic2":"string","roundingDegree":0,"previousDayExchangeRate":true,"comment":"string","amount":0.1}
+```
+
+```json
+{
+  "isn": "13a02e4e-9f55-416a-842c-b67b097485f4",
+  "date": "2019-08-24",
+  "documentNumber": "string",
+  "state": 0,
+  "debitCurrency": "string",
+  "debitAccount": "string",
+  "debitPartnerCode": "string",
+  "debitAnalytic1": "string",
+  "debitAnalytic2": "string",
+  "debitAmount": 0.1,
+  "debitExchangeRate": 0.1,
+  "debitExchangeRateBase": 0.1,
+  "creditCurrency": "string",
+  "creditAccount": "string",
+  "creditPartnerCode": "string",
+  "creditAnalytic1": "string",
+  "creditAnalytic2": "string",
+  "creditAmount": 0.1,
+  "creditExchangeRate": 0.1,
+  "creditExchangeRateBase": 0.1,
+  "transitAccount": "string",
+  "transitPartnerCode": "string",
+  "transitAnalytic1": "string",
+  "transitAnalytic2": "string",
+  "incomeAccount": "string",
+  "incomePartnerCode": "string",
+  "incomeAnalytic1": "string",
+  "incomeAnalytic2": "string",
+  "expenseAccount": "string",
+  "expensePartnerCode": "string",
+  "expenseAnalytic1": "string",
+  "expenseAnalytic2": "string",
+  "roundingDegree": 0,
+  "previousDayExchangeRate": true,
+  "comment": "string",
+  "amount": 0.1
+}
+```
+
+<h3 id="put__v1_documents_currencyconversion_{isn}-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[CurrencyConversion](#schemacurrencyconversion)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Unauthorized|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+API Key
+</aside>
+
+## delete__v1_documents_currencyconversion_{isn}
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X DELETE /accountant/v1/documents/currencyconversion/{isn} \
+  -H 'Accept-Language: hy-AM' \
+  -H 'apiKey: API_KEY'
+
+```
+
+```http
+DELETE /accountant/v1/documents/currencyconversion/{isn} HTTP/1.1
+
+Accept-Language: hy-AM
+
+```
+
+```javascript
+
+const headers = {
+  'Accept-Language':'hy-AM',
+  'apiKey':'API_KEY'
+};
+
+fetch('/accountant/v1/documents/currencyconversion/{isn}',
+{
+  method: 'DELETE',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept-Language' => 'hy-AM',
+  'apiKey' => 'API_KEY'
+}
+
+result = RestClient.delete '/accountant/v1/documents/currencyconversion/{isn}',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept-Language': 'hy-AM',
+  'apiKey': 'API_KEY'
+}
+
+r = requests.delete('/accountant/v1/documents/currencyconversion/{isn}', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept-Language' => 'hy-AM',
+    'apiKey' => 'API_KEY',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('DELETE','/accountant/v1/documents/currencyconversion/{isn}', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/accountant/v1/documents/currencyconversion/{isn}");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("DELETE");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept-Language": []string{"hy-AM"},
+        "apiKey": []string{"API_KEY"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("DELETE", "/accountant/v1/documents/currencyconversion/{isn}", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`DELETE /v1/documents/currencyconversion/{isn}`
+
+<h3 id="delete__v1_documents_currencyconversion_{isn}-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|isn|path|string(uuid)|true|none|
+|Accept-Language|header|string|false|Request culture (hy-AM, en-US, ru-RU)|
+
+<h3 id="delete__v1_documents_currencyconversion_{isn}-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Unauthorized|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+API Key
+</aside>
+
+## post__v1_documents_currencyconversion
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /accountant/v1/documents/currencyconversion \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: text/plain' \
+  -H 'Accept-Language: hy-AM' \
+  -H 'apiKey: API_KEY'
+
+```
+
+```http
+POST /accountant/v1/documents/currencyconversion HTTP/1.1
+
+Content-Type: application/json
+Accept: text/plain
+Accept-Language: hy-AM
+
+```
+
+```javascript
+const inputBody = '{
+  "isn": "13a02e4e-9f55-416a-842c-b67b097485f4",
+  "date": "2019-08-24",
+  "documentNumber": "string",
+  "state": 0,
+  "debitCurrency": "string",
+  "debitAccount": "string",
+  "debitPartnerCode": "string",
+  "debitAnalytic1": "string",
+  "debitAnalytic2": "string",
+  "debitAmount": 0.1,
+  "debitExchangeRate": 0.1,
+  "debitExchangeRateBase": 0.1,
+  "creditCurrency": "string",
+  "creditAccount": "string",
+  "creditPartnerCode": "string",
+  "creditAnalytic1": "string",
+  "creditAnalytic2": "string",
+  "creditAmount": 0.1,
+  "creditExchangeRate": 0.1,
+  "creditExchangeRateBase": 0.1,
+  "transitAccount": "string",
+  "transitPartnerCode": "string",
+  "transitAnalytic1": "string",
+  "transitAnalytic2": "string",
+  "incomeAccount": "string",
+  "incomePartnerCode": "string",
+  "incomeAnalytic1": "string",
+  "incomeAnalytic2": "string",
+  "expenseAccount": "string",
+  "expensePartnerCode": "string",
+  "expenseAnalytic1": "string",
+  "expenseAnalytic2": "string",
+  "roundingDegree": 0,
+  "previousDayExchangeRate": true,
+  "comment": "string",
+  "amount": 0.1
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'text/plain',
+  'Accept-Language':'hy-AM',
+  'apiKey':'API_KEY'
+};
+
+fetch('/accountant/v1/documents/currencyconversion',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'text/plain',
+  'Accept-Language' => 'hy-AM',
+  'apiKey' => 'API_KEY'
+}
+
+result = RestClient.post '/accountant/v1/documents/currencyconversion',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'text/plain',
+  'Accept-Language': 'hy-AM',
+  'apiKey': 'API_KEY'
+}
+
+r = requests.post('/accountant/v1/documents/currencyconversion', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'text/plain',
+    'Accept-Language' => 'hy-AM',
+    'apiKey' => 'API_KEY',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/accountant/v1/documents/currencyconversion', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/accountant/v1/documents/currencyconversion");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"text/plain"},
+        "Accept-Language": []string{"hy-AM"},
+        "apiKey": []string{"API_KEY"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/accountant/v1/documents/currencyconversion", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /v1/documents/currencyconversion`
+
+> Body parameter
+
+```json
+{
+  "isn": "13a02e4e-9f55-416a-842c-b67b097485f4",
+  "date": "2019-08-24",
+  "documentNumber": "string",
+  "state": 0,
+  "debitCurrency": "string",
+  "debitAccount": "string",
+  "debitPartnerCode": "string",
+  "debitAnalytic1": "string",
+  "debitAnalytic2": "string",
+  "debitAmount": 0.1,
+  "debitExchangeRate": 0.1,
+  "debitExchangeRateBase": 0.1,
+  "creditCurrency": "string",
+  "creditAccount": "string",
+  "creditPartnerCode": "string",
+  "creditAnalytic1": "string",
+  "creditAnalytic2": "string",
+  "creditAmount": 0.1,
+  "creditExchangeRate": 0.1,
+  "creditExchangeRateBase": 0.1,
+  "transitAccount": "string",
+  "transitPartnerCode": "string",
+  "transitAnalytic1": "string",
+  "transitAnalytic2": "string",
+  "incomeAccount": "string",
+  "incomePartnerCode": "string",
+  "incomeAnalytic1": "string",
+  "incomeAnalytic2": "string",
+  "expenseAccount": "string",
+  "expensePartnerCode": "string",
+  "expenseAnalytic1": "string",
+  "expenseAnalytic2": "string",
+  "roundingDegree": 0,
+  "previousDayExchangeRate": true,
+  "comment": "string",
+  "amount": 0.1
+}
+```
+
+<h3 id="post__v1_documents_currencyconversion-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|Accept-Language|header|string|false|Request culture (hy-AM, en-US, ru-RU)|
+|body|body|[CurrencyConversion](#schemacurrencyconversion)|false|none|
+
+> Example responses
+
+> 201 Response
+
+```
+{"isn":"13a02e4e-9f55-416a-842c-b67b097485f4","date":"2019-08-24","documentNumber":"string","state":0,"debitCurrency":"string","debitAccount":"string","debitPartnerCode":"string","debitAnalytic1":"string","debitAnalytic2":"string","debitAmount":0.1,"debitExchangeRate":0.1,"debitExchangeRateBase":0.1,"creditCurrency":"string","creditAccount":"string","creditPartnerCode":"string","creditAnalytic1":"string","creditAnalytic2":"string","creditAmount":0.1,"creditExchangeRate":0.1,"creditExchangeRateBase":0.1,"transitAccount":"string","transitPartnerCode":"string","transitAnalytic1":"string","transitAnalytic2":"string","incomeAccount":"string","incomePartnerCode":"string","incomeAnalytic1":"string","incomeAnalytic2":"string","expenseAccount":"string","expensePartnerCode":"string","expenseAnalytic1":"string","expenseAnalytic2":"string","roundingDegree":0,"previousDayExchangeRate":true,"comment":"string","amount":0.1}
+```
+
+```json
+{
+  "isn": "13a02e4e-9f55-416a-842c-b67b097485f4",
+  "date": "2019-08-24",
+  "documentNumber": "string",
+  "state": 0,
+  "debitCurrency": "string",
+  "debitAccount": "string",
+  "debitPartnerCode": "string",
+  "debitAnalytic1": "string",
+  "debitAnalytic2": "string",
+  "debitAmount": 0.1,
+  "debitExchangeRate": 0.1,
+  "debitExchangeRateBase": 0.1,
+  "creditCurrency": "string",
+  "creditAccount": "string",
+  "creditPartnerCode": "string",
+  "creditAnalytic1": "string",
+  "creditAnalytic2": "string",
+  "creditAmount": 0.1,
+  "creditExchangeRate": 0.1,
+  "creditExchangeRateBase": 0.1,
+  "transitAccount": "string",
+  "transitPartnerCode": "string",
+  "transitAnalytic1": "string",
+  "transitAnalytic2": "string",
+  "incomeAccount": "string",
+  "incomePartnerCode": "string",
+  "incomeAnalytic1": "string",
+  "incomeAnalytic2": "string",
+  "expenseAccount": "string",
+  "expensePartnerCode": "string",
+  "expenseAnalytic1": "string",
+  "expenseAnalytic2": "string",
+  "roundingDegree": 0,
+  "previousDayExchangeRate": true,
+  "comment": "string",
+  "amount": 0.1
+}
+```
+
+<h3 id="post__v1_documents_currencyconversion-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|[CurrencyConversion](#schemacurrencyconversion)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Unauthorized|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+API Key
+</aside>
+
 <h1 id="accountant-public-api-documenttransactions">DocumentTransactions</h1>
 
 ## post__v1_documents_generatetransactions
@@ -31245,6 +32254,1013 @@ To perform this operation, you must be authenticated by means of one of the foll
 API Key
 </aside>
 
+<h1 id="accountant-public-api-settlementaccounts">SettlementAccounts</h1>
+
+## get__v1_directories_settlementaccounts
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /accountant/v1/directories/settlementaccounts \
+  -H 'Accept: text/plain' \
+  -H 'Accept-Language: hy-AM' \
+  -H 'apiKey: API_KEY'
+
+```
+
+```http
+GET /accountant/v1/directories/settlementaccounts HTTP/1.1
+
+Accept: text/plain
+Accept-Language: hy-AM
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'text/plain',
+  'Accept-Language':'hy-AM',
+  'apiKey':'API_KEY'
+};
+
+fetch('/accountant/v1/directories/settlementaccounts',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'text/plain',
+  'Accept-Language' => 'hy-AM',
+  'apiKey' => 'API_KEY'
+}
+
+result = RestClient.get '/accountant/v1/directories/settlementaccounts',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'text/plain',
+  'Accept-Language': 'hy-AM',
+  'apiKey': 'API_KEY'
+}
+
+r = requests.get('/accountant/v1/directories/settlementaccounts', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'text/plain',
+    'Accept-Language' => 'hy-AM',
+    'apiKey' => 'API_KEY',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/accountant/v1/directories/settlementaccounts', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/accountant/v1/directories/settlementaccounts");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"text/plain"},
+        "Accept-Language": []string{"hy-AM"},
+        "apiKey": []string{"API_KEY"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/accountant/v1/directories/settlementaccounts", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /v1/directories/settlementaccounts`
+
+<h3 id="get__v1_directories_settlementaccounts-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|currency|query|string|false|none|
+|Accept-Language|header|string|false|Request culture (hy-AM, en-US, ru-RU)|
+
+> Example responses
+
+> 200 Response
+
+```
+[{"code":"string","name":"string","currency":"string","account":"string","nextDocumentNumber":"string","default":true}]
+```
+
+```json
+[
+  {
+    "code": "string",
+    "name": "string",
+    "currency": "string",
+    "account": "string",
+    "nextDocumentNumber": "string",
+    "default": true
+  }
+]
+```
+
+<h3 id="get__v1_directories_settlementaccounts-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Unauthorized|None|
+
+<h3 id="get__v1_directories_settlementaccounts-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[SettlementAccount](#schemasettlementaccount)]|false|none|none|
+|» code|string¦null|false|none|hy-AM: Հաշվարկային հաշիվ | en-US: Settlement account | ru-RU: Банковский счет|
+|» name|string¦null|false|none|hy-AM: Անվանում | en-US: Name | ru-RU: Наименование|
+|» currency|string¦null|false|none|hy-AM: Արժույթ | en-US: Currency | ru-RU: Валюта|
+|» account|string¦null|false|none|hy-AM: Հաշիվ | en-US: Account | ru-RU: Счет|
+|» nextDocumentNumber|string¦null|false|none|hy-AM: Փաստաթղթի հերթական համար | en-US: Next number of document | ru-RU: Порядковый номер документа|
+|» default|boolean|false|none|hy-AM: Հիմնական | en-US: Default | ru-RU: Основной|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+API Key
+</aside>
+
+## post__v1_directories_settlementaccounts
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X POST /accountant/v1/directories/settlementaccounts \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: text/plain' \
+  -H 'Accept-Language: hy-AM' \
+  -H 'apiKey: API_KEY'
+
+```
+
+```http
+POST /accountant/v1/directories/settlementaccounts HTTP/1.1
+
+Content-Type: application/json
+Accept: text/plain
+Accept-Language: hy-AM
+
+```
+
+```javascript
+const inputBody = '{
+  "code": "string",
+  "name": "string",
+  "currency": "string",
+  "account": "string",
+  "nextDocumentNumber": "string",
+  "default": true
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'text/plain',
+  'Accept-Language':'hy-AM',
+  'apiKey':'API_KEY'
+};
+
+fetch('/accountant/v1/directories/settlementaccounts',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'text/plain',
+  'Accept-Language' => 'hy-AM',
+  'apiKey' => 'API_KEY'
+}
+
+result = RestClient.post '/accountant/v1/directories/settlementaccounts',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'text/plain',
+  'Accept-Language': 'hy-AM',
+  'apiKey': 'API_KEY'
+}
+
+r = requests.post('/accountant/v1/directories/settlementaccounts', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'text/plain',
+    'Accept-Language' => 'hy-AM',
+    'apiKey' => 'API_KEY',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/accountant/v1/directories/settlementaccounts', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/accountant/v1/directories/settlementaccounts");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"text/plain"},
+        "Accept-Language": []string{"hy-AM"},
+        "apiKey": []string{"API_KEY"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/accountant/v1/directories/settlementaccounts", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`POST /v1/directories/settlementaccounts`
+
+> Body parameter
+
+```json
+{
+  "code": "string",
+  "name": "string",
+  "currency": "string",
+  "account": "string",
+  "nextDocumentNumber": "string",
+  "default": true
+}
+```
+
+<h3 id="post__v1_directories_settlementaccounts-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|Accept-Language|header|string|false|Request culture (hy-AM, en-US, ru-RU)|
+|body|body|[SettlementAccount](#schemasettlementaccount)|false|none|
+
+> Example responses
+
+> 201 Response
+
+```
+{"code":"string","name":"string","currency":"string","account":"string","nextDocumentNumber":"string","default":true}
+```
+
+```json
+{
+  "code": "string",
+  "name": "string",
+  "currency": "string",
+  "account": "string",
+  "nextDocumentNumber": "string",
+  "default": true
+}
+```
+
+<h3 id="post__v1_directories_settlementaccounts-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|[SettlementAccount](#schemasettlementaccount)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Unauthorized|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+API Key
+</aside>
+
+## get__v1_directories_settlementaccounts_{code}
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /accountant/v1/directories/settlementaccounts/{code} \
+  -H 'Accept: text/plain' \
+  -H 'Accept-Language: hy-AM' \
+  -H 'apiKey: API_KEY'
+
+```
+
+```http
+GET /accountant/v1/directories/settlementaccounts/{code} HTTP/1.1
+
+Accept: text/plain
+Accept-Language: hy-AM
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'text/plain',
+  'Accept-Language':'hy-AM',
+  'apiKey':'API_KEY'
+};
+
+fetch('/accountant/v1/directories/settlementaccounts/{code}',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'text/plain',
+  'Accept-Language' => 'hy-AM',
+  'apiKey' => 'API_KEY'
+}
+
+result = RestClient.get '/accountant/v1/directories/settlementaccounts/{code}',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'text/plain',
+  'Accept-Language': 'hy-AM',
+  'apiKey': 'API_KEY'
+}
+
+r = requests.get('/accountant/v1/directories/settlementaccounts/{code}', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'text/plain',
+    'Accept-Language' => 'hy-AM',
+    'apiKey' => 'API_KEY',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/accountant/v1/directories/settlementaccounts/{code}', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/accountant/v1/directories/settlementaccounts/{code}");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"text/plain"},
+        "Accept-Language": []string{"hy-AM"},
+        "apiKey": []string{"API_KEY"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/accountant/v1/directories/settlementaccounts/{code}", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /v1/directories/settlementaccounts/{code}`
+
+<h3 id="get__v1_directories_settlementaccounts_{code}-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|code|path|string|true|none|
+|Accept-Language|header|string|false|Request culture (hy-AM, en-US, ru-RU)|
+
+> Example responses
+
+> 200 Response
+
+```
+{"code":"string","name":"string","currency":"string","account":"string","nextDocumentNumber":"string","default":true}
+```
+
+```json
+{
+  "code": "string",
+  "name": "string",
+  "currency": "string",
+  "account": "string",
+  "nextDocumentNumber": "string",
+  "default": true
+}
+```
+
+<h3 id="get__v1_directories_settlementaccounts_{code}-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[SettlementAccount](#schemasettlementaccount)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Unauthorized|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+API Key
+</aside>
+
+## put__v1_directories_settlementaccounts_{code}
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X PUT /accountant/v1/directories/settlementaccounts/{code} \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: text/plain' \
+  -H 'Accept-Language: hy-AM' \
+  -H 'apiKey: API_KEY'
+
+```
+
+```http
+PUT /accountant/v1/directories/settlementaccounts/{code} HTTP/1.1
+
+Content-Type: application/json
+Accept: text/plain
+Accept-Language: hy-AM
+
+```
+
+```javascript
+const inputBody = '{
+  "code": "string",
+  "name": "string",
+  "currency": "string",
+  "account": "string",
+  "nextDocumentNumber": "string",
+  "default": true
+}';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'text/plain',
+  'Accept-Language':'hy-AM',
+  'apiKey':'API_KEY'
+};
+
+fetch('/accountant/v1/directories/settlementaccounts/{code}',
+{
+  method: 'PUT',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'text/plain',
+  'Accept-Language' => 'hy-AM',
+  'apiKey' => 'API_KEY'
+}
+
+result = RestClient.put '/accountant/v1/directories/settlementaccounts/{code}',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'text/plain',
+  'Accept-Language': 'hy-AM',
+  'apiKey': 'API_KEY'
+}
+
+r = requests.put('/accountant/v1/directories/settlementaccounts/{code}', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'text/plain',
+    'Accept-Language' => 'hy-AM',
+    'apiKey' => 'API_KEY',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('PUT','/accountant/v1/directories/settlementaccounts/{code}', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/accountant/v1/directories/settlementaccounts/{code}");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("PUT");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"text/plain"},
+        "Accept-Language": []string{"hy-AM"},
+        "apiKey": []string{"API_KEY"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("PUT", "/accountant/v1/directories/settlementaccounts/{code}", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`PUT /v1/directories/settlementaccounts/{code}`
+
+> Body parameter
+
+```json
+{
+  "code": "string",
+  "name": "string",
+  "currency": "string",
+  "account": "string",
+  "nextDocumentNumber": "string",
+  "default": true
+}
+```
+
+<h3 id="put__v1_directories_settlementaccounts_{code}-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|code|path|string|true|none|
+|Accept-Language|header|string|false|Request culture (hy-AM, en-US, ru-RU)|
+|body|body|[SettlementAccount](#schemasettlementaccount)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```
+{"code":"string","name":"string","currency":"string","account":"string","nextDocumentNumber":"string","default":true}
+```
+
+```json
+{
+  "code": "string",
+  "name": "string",
+  "currency": "string",
+  "account": "string",
+  "nextDocumentNumber": "string",
+  "default": true
+}
+```
+
+<h3 id="put__v1_directories_settlementaccounts_{code}-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[SettlementAccount](#schemasettlementaccount)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Unauthorized|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+API Key
+</aside>
+
+## delete__v1_directories_settlementaccounts_{code}
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X DELETE /accountant/v1/directories/settlementaccounts/{code} \
+  -H 'Accept-Language: hy-AM' \
+  -H 'apiKey: API_KEY'
+
+```
+
+```http
+DELETE /accountant/v1/directories/settlementaccounts/{code} HTTP/1.1
+
+Accept-Language: hy-AM
+
+```
+
+```javascript
+
+const headers = {
+  'Accept-Language':'hy-AM',
+  'apiKey':'API_KEY'
+};
+
+fetch('/accountant/v1/directories/settlementaccounts/{code}',
+{
+  method: 'DELETE',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept-Language' => 'hy-AM',
+  'apiKey' => 'API_KEY'
+}
+
+result = RestClient.delete '/accountant/v1/directories/settlementaccounts/{code}',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept-Language': 'hy-AM',
+  'apiKey': 'API_KEY'
+}
+
+r = requests.delete('/accountant/v1/directories/settlementaccounts/{code}', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept-Language' => 'hy-AM',
+    'apiKey' => 'API_KEY',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('DELETE','/accountant/v1/directories/settlementaccounts/{code}', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/accountant/v1/directories/settlementaccounts/{code}");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("DELETE");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept-Language": []string{"hy-AM"},
+        "apiKey": []string{"API_KEY"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("DELETE", "/accountant/v1/directories/settlementaccounts/{code}", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`DELETE /v1/directories/settlementaccounts/{code}`
+
+<h3 id="delete__v1_directories_settlementaccounts_{code}-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|code|path|string|true|none|
+|Accept-Language|header|string|false|Request culture (hy-AM, en-US, ru-RU)|
+
+<h3 id="delete__v1_directories_settlementaccounts_{code}-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|Unauthorized|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+API Key
+</aside>
+
 <h1 id="accountant-public-api-storageinputorder">StorageInputOrder</h1>
 
 ## get__v1_documents_storageinputorder_{isn}
@@ -36626,6 +38642,96 @@ This operation does not require authentication
 |enclosure|string¦null|false|none|hy-AM: Հավելված | en-US: Enclosure | ru-RU: Приложение|
 |otherInformation|string¦null|false|none|hy-AM: Այլ տեղեկություններ | en-US: Other information | ru-RU: Дополнительная информация|
 
+<h2 id="tocS_CurrencyConversion">CurrencyConversion</h2>
+<!-- backwards compatibility -->
+<a id="schemacurrencyconversion"></a>
+<a id="schema_CurrencyConversion"></a>
+<a id="tocScurrencyconversion"></a>
+<a id="tocscurrencyconversion"></a>
+
+```json
+{
+  "isn": "13a02e4e-9f55-416a-842c-b67b097485f4",
+  "date": "2019-08-24",
+  "documentNumber": "string",
+  "state": 0,
+  "debitCurrency": "string",
+  "debitAccount": "string",
+  "debitPartnerCode": "string",
+  "debitAnalytic1": "string",
+  "debitAnalytic2": "string",
+  "debitAmount": 0.1,
+  "debitExchangeRate": 0.1,
+  "debitExchangeRateBase": 0.1,
+  "creditCurrency": "string",
+  "creditAccount": "string",
+  "creditPartnerCode": "string",
+  "creditAnalytic1": "string",
+  "creditAnalytic2": "string",
+  "creditAmount": 0.1,
+  "creditExchangeRate": 0.1,
+  "creditExchangeRateBase": 0.1,
+  "transitAccount": "string",
+  "transitPartnerCode": "string",
+  "transitAnalytic1": "string",
+  "transitAnalytic2": "string",
+  "incomeAccount": "string",
+  "incomePartnerCode": "string",
+  "incomeAnalytic1": "string",
+  "incomeAnalytic2": "string",
+  "expenseAccount": "string",
+  "expensePartnerCode": "string",
+  "expenseAnalytic1": "string",
+  "expenseAnalytic2": "string",
+  "roundingDegree": 0,
+  "previousDayExchangeRate": true,
+  "comment": "string",
+  "amount": 0.1
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|isn|string(uuid)|false|none|none|
+|date|string(date)¦null|false|none|hy-AM: Ամսաթիվ | en-US: Date | ru-RU: Дата|
+|documentNumber|string¦null|false|none|hy-AM: Փաստաթղթի N | en-US: Document N | ru-RU: Номер док.|
+|state|integer(int32)|false|none|hy-AM: Վիճակ | en-US: State | ru-RU: Состояние|
+|debitCurrency|string¦null|false|none|hy-AM: Դեբետ արժ. | en-US: Debit curr. | ru-RU: Дебет валюта|
+|debitAccount|string¦null|false|none|hy-AM: Դեբետ-հաշիվ | en-US: Debit-account | ru-RU: Дебет-счет|
+|debitPartnerCode|string¦null|false|none|hy-AM: Դեբետ-գործընկեր | en-US: Debit-Partner | ru-RU: Дебет-партнер|
+|debitAnalytic1|string¦null|false|none|hy-AM: Անալիտիկ խումբ 1 | en-US: Analytical dimension 1 | ru-RU: Аналитическая группа 1|
+|debitAnalytic2|string¦null|false|none|hy-AM: Անալիտիկ խումբ 2 | en-US: Analytical dimension 2 | ru-RU: Аналитическая группа 2|
+|debitAmount|number(double)|false|none|hy-AM: Գումար | en-US: Amount | ru-RU: Сумма|
+|debitExchangeRate|number(double)|false|none|hy-AM: Արտարժույթի փոխարժեք | en-US: Currency exchange rate | ru-RU: Курс валюты|
+|debitExchangeRateBase|number(double)|false|none|hy-AM: Հիմքը | en-US: Base | ru-RU: Основание|
+|creditCurrency|string¦null|false|none|hy-AM: Կրեդիտ արժ. | en-US: Credit curr. | ru-RU: Кредит валюта|
+|creditAccount|string¦null|false|none|hy-AM: Կրեդիտ-հաշիվ | en-US: Credit-account | ru-RU: Кредит-счет|
+|creditPartnerCode|string¦null|false|none|hy-AM: Կրեդիտ-գործընկեր | en-US: Credit-partner | ru-RU: Кредит-партнер|
+|creditAnalytic1|string¦null|false|none|hy-AM: Անալիտիկ խումբ 1 | en-US: Analytical dimension 1 | ru-RU: Аналитическая группа 1|
+|creditAnalytic2|string¦null|false|none|hy-AM: Անալիտիկ խումբ 2 | en-US: Analytical dimension 2 | ru-RU: Аналитическая группа 2|
+|creditAmount|number(double)|false|none|hy-AM: Գումար | en-US: Amount | ru-RU: Сумма|
+|creditExchangeRate|number(double)|false|none|hy-AM: Արտարժույթի փոխարժեք | en-US: Currency exchange rate | ru-RU: Курс валюты|
+|creditExchangeRateBase|number(double)|false|none|hy-AM: Հիմքը | en-US: Base | ru-RU: Основание|
+|transitAccount|string¦null|false|none|hy-AM: Արտարժույթի փոխարկման տարանցիկ հաշիվ | en-US: Conversion transit account | ru-RU: Транзитный счет конвертации валюты|
+|transitPartnerCode|string¦null|false|none|hy-AM: Գործընկեր | en-US: Partner | ru-RU: Партнер|
+|transitAnalytic1|string¦null|false|none|hy-AM: Անալիտիկ խումբ 1 | en-US: Analytical dimension 1 | ru-RU: Аналитическая группа 1|
+|transitAnalytic2|string¦null|false|none|hy-AM: Անալիտիկ խումբ 2 | en-US: Analytical dimension 2 | ru-RU: Аналитическая группа 2|
+|incomeAccount|string¦null|false|none|hy-AM: Արտարժույթի փոխարկումից օգուտներ | en-US: Gains from conversion | ru-RU: Доходы от конвертации валюты|
+|incomePartnerCode|string¦null|false|none|hy-AM: Գործընկեր | en-US: Partner | ru-RU: Партнер|
+|incomeAnalytic1|string¦null|false|none|hy-AM: Անալիտիկ խումբ 1 | en-US: Analytical dimension 1 | ru-RU: Аналитическая группа 1|
+|incomeAnalytic2|string¦null|false|none|hy-AM: Անալիտիկ խումբ 2 | en-US: Analytical dimension 2 | ru-RU: Аналитическая группа 2|
+|expenseAccount|string¦null|false|none|hy-AM: Արտարժույթի փոխարկումից վնասներ | en-US: Losses from Conversion | ru-RU: Расходы от конвертации валюты|
+|expensePartnerCode|string¦null|false|none|hy-AM: Գործընկեր | en-US: Partner | ru-RU: Партнер|
+|expenseAnalytic1|string¦null|false|none|hy-AM: Անալիտիկ խումբ 1 | en-US: Analytical dimension 1 | ru-RU: Аналитическая группа 1|
+|expenseAnalytic2|string¦null|false|none|hy-AM: Անալիտիկ խումբ 2 | en-US: Analytical dimension 2 | ru-RU: Аналитическая группа 2|
+|roundingDegree|integer(int32)¦null|false|none|hy-AM: Կլորացման աստիճան | en-US: Rounding degree | ru-RU: Точность округления|
+|previousDayExchangeRate|boolean|false|none|hy-AM: Նախորդ օրվա փոխարժեքը | en-US: Previous day exchange rate | ru-RU: Курс валюты предыдущего дня|
+|comment|string¦null|false|none|hy-AM: Մեկնաբանություն | en-US: Comment | ru-RU: Комментарий|
+|amount|number(double)|false|none|hy-AM: Գումար դրամով | en-US: Amount in Dram | ru-RU: Сумма в драмах|
+
 <h2 id="tocS_DocumentTransactionError">DocumentTransactionError</h2>
 <!-- backwards compatibility -->
 <a id="schemadocumenttransactionerror"></a>
@@ -41155,6 +43261,36 @@ This operation does not require authentication
 |id|string(uuid)|false|none|none|
 |hasMore|boolean|false|none|none|
 |data|[[ServiceRow](#schemaservicerow)]¦null|false|none|none|
+
+<h2 id="tocS_SettlementAccount">SettlementAccount</h2>
+<!-- backwards compatibility -->
+<a id="schemasettlementaccount"></a>
+<a id="schema_SettlementAccount"></a>
+<a id="tocSsettlementaccount"></a>
+<a id="tocssettlementaccount"></a>
+
+```json
+{
+  "code": "string",
+  "name": "string",
+  "currency": "string",
+  "account": "string",
+  "nextDocumentNumber": "string",
+  "default": true
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string¦null|false|none|hy-AM: Հաշվարկային հաշիվ | en-US: Settlement account | ru-RU: Банковский счет|
+|name|string¦null|false|none|hy-AM: Անվանում | en-US: Name | ru-RU: Наименование|
+|currency|string¦null|false|none|hy-AM: Արժույթ | en-US: Currency | ru-RU: Валюта|
+|account|string¦null|false|none|hy-AM: Հաշիվ | en-US: Account | ru-RU: Счет|
+|nextDocumentNumber|string¦null|false|none|hy-AM: Փաստաթղթի հերթական համար | en-US: Next number of document | ru-RU: Порядковый номер документа|
+|default|boolean|false|none|hy-AM: Հիմնական | en-US: Default | ru-RU: Основной|
 
 <h2 id="tocS_Storage">Storage</h2>
 <!-- backwards compatibility -->

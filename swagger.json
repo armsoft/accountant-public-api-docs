@@ -447,6 +447,222 @@
         }
       }
     },
+    "/v1/documents/currencyconversion/{isn}": {
+      "get": {
+        "tags": [
+          "CurrencyConversion"
+        ],
+        "parameters": [
+          {
+            "name": "isn",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Request culture (hy-AM, en-US, ru-RU)",
+            "schema": {
+              "type": "string",
+              "default": "hy-AM"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrencyConversion"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrencyConversion"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrencyConversion"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "CurrencyConversion"
+        ],
+        "parameters": [
+          {
+            "name": "isn",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Request culture (hy-AM, en-US, ru-RU)",
+            "schema": {
+              "type": "string",
+              "default": "hy-AM"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurrencyConversion"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurrencyConversion"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurrencyConversion"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrencyConversion"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrencyConversion"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrencyConversion"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "CurrencyConversion"
+        ],
+        "parameters": [
+          {
+            "name": "isn",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Request culture (hy-AM, en-US, ru-RU)",
+            "schema": {
+              "type": "string",
+              "default": "hy-AM"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/documents/currencyconversion": {
+      "post": {
+        "tags": [
+          "CurrencyConversion"
+        ],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Request culture (hy-AM, en-US, ru-RU)",
+            "schema": {
+              "type": "string",
+              "default": "hy-AM"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurrencyConversion"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurrencyConversion"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurrencyConversion"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrencyConversion"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrencyConversion"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrencyConversion"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
     "/v1/documents/generatetransactions": {
       "post": {
         "tags": [
@@ -6850,6 +7066,276 @@
         }
       }
     },
+    "/v1/directories/settlementaccounts": {
+      "get": {
+        "tags": [
+          "SettlementAccounts"
+        ],
+        "parameters": [
+          {
+            "name": "currency",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Request culture (hy-AM, en-US, ru-RU)",
+            "schema": {
+              "type": "string",
+              "default": "hy-AM"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SettlementAccount"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SettlementAccount"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SettlementAccount"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SettlementAccounts"
+        ],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Request culture (hy-AM, en-US, ru-RU)",
+            "schema": {
+              "type": "string",
+              "default": "hy-AM"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettlementAccount"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettlementAccount"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettlementAccount"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettlementAccount"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettlementAccount"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettlementAccount"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/directories/settlementaccounts/{code}": {
+      "get": {
+        "tags": [
+          "SettlementAccounts"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Request culture (hy-AM, en-US, ru-RU)",
+            "schema": {
+              "type": "string",
+              "default": "hy-AM"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettlementAccount"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettlementAccount"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettlementAccount"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "SettlementAccounts"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Request culture (hy-AM, en-US, ru-RU)",
+            "schema": {
+              "type": "string",
+              "default": "hy-AM"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettlementAccount"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettlementAccount"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettlementAccount"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettlementAccount"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettlementAccount"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettlementAccount"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "SettlementAccounts"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Request culture (hy-AM, en-US, ru-RU)",
+            "schema": {
+              "type": "string",
+              "default": "hy-AM"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
     "/v1/documents/storageinputorder/{isn}": {
       "get": {
         "tags": [
@@ -9138,6 +9624,192 @@
             "type": "string",
             "description": "hy-AM: Այլ տեղեկություններ | en-US: Other information | ru-RU: Дополнительная информация",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CurrencyConversion": {
+        "type": "object",
+        "properties": {
+          "isn": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "date": {
+            "type": "string",
+            "description": "hy-AM: Ամսաթիվ | en-US: Date | ru-RU: Дата",
+            "format": "date",
+            "nullable": true
+          },
+          "documentNumber": {
+            "type": "string",
+            "description": "hy-AM: Փաստաթղթի N | en-US: Document N | ru-RU: Номер док.",
+            "nullable": true
+          },
+          "state": {
+            "type": "integer",
+            "description": "hy-AM: Վիճակ | en-US: State | ru-RU: Состояние",
+            "format": "int32"
+          },
+          "debitCurrency": {
+            "type": "string",
+            "description": "hy-AM: Դեբետ արժ. | en-US: Debit curr. | ru-RU: Дебет валюта",
+            "nullable": true
+          },
+          "debitAccount": {
+            "type": "string",
+            "description": "hy-AM: Դեբետ-հաշիվ | en-US: Debit-account | ru-RU: Дебет-счет",
+            "nullable": true
+          },
+          "debitPartnerCode": {
+            "type": "string",
+            "description": "hy-AM: Դեբետ-գործընկեր | en-US: Debit-Partner | ru-RU: Дебет-партнер",
+            "nullable": true
+          },
+          "debitAnalytic1": {
+            "type": "string",
+            "description": "hy-AM: Անալիտիկ խումբ 1 | en-US: Analytical dimension 1 | ru-RU: Аналитическая группа 1",
+            "nullable": true
+          },
+          "debitAnalytic2": {
+            "type": "string",
+            "description": "hy-AM: Անալիտիկ խումբ 2 | en-US: Analytical dimension 2 | ru-RU: Аналитическая группа 2",
+            "nullable": true
+          },
+          "debitAmount": {
+            "type": "number",
+            "description": "hy-AM: Գումար | en-US: Amount | ru-RU: Сумма",
+            "format": "double"
+          },
+          "debitExchangeRate": {
+            "type": "number",
+            "description": "hy-AM: Արտարժույթի փոխարժեք | en-US: Currency exchange rate | ru-RU: Курс валюты",
+            "format": "double"
+          },
+          "debitExchangeRateBase": {
+            "type": "number",
+            "description": "hy-AM: Հիմքը | en-US: Base | ru-RU: Основание",
+            "format": "double"
+          },
+          "creditCurrency": {
+            "type": "string",
+            "description": "hy-AM: Կրեդիտ արժ. | en-US: Credit curr. | ru-RU: Кредит валюта",
+            "nullable": true
+          },
+          "creditAccount": {
+            "type": "string",
+            "description": "hy-AM: Կրեդիտ-հաշիվ | en-US: Credit-account | ru-RU: Кредит-счет",
+            "nullable": true
+          },
+          "creditPartnerCode": {
+            "type": "string",
+            "description": "hy-AM: Կրեդիտ-գործընկեր | en-US: Credit-partner | ru-RU: Кредит-партнер",
+            "nullable": true
+          },
+          "creditAnalytic1": {
+            "type": "string",
+            "description": "hy-AM: Անալիտիկ խումբ 1 | en-US: Analytical dimension 1 | ru-RU: Аналитическая группа 1",
+            "nullable": true
+          },
+          "creditAnalytic2": {
+            "type": "string",
+            "description": "hy-AM: Անալիտիկ խումբ 2 | en-US: Analytical dimension 2 | ru-RU: Аналитическая группа 2",
+            "nullable": true
+          },
+          "creditAmount": {
+            "type": "number",
+            "description": "hy-AM: Գումար | en-US: Amount | ru-RU: Сумма",
+            "format": "double"
+          },
+          "creditExchangeRate": {
+            "type": "number",
+            "description": "hy-AM: Արտարժույթի փոխարժեք | en-US: Currency exchange rate | ru-RU: Курс валюты",
+            "format": "double"
+          },
+          "creditExchangeRateBase": {
+            "type": "number",
+            "description": "hy-AM: Հիմքը | en-US: Base | ru-RU: Основание",
+            "format": "double"
+          },
+          "transitAccount": {
+            "type": "string",
+            "description": "hy-AM: Արտարժույթի փոխարկման տարանցիկ հաշիվ | en-US: Conversion transit account | ru-RU: Транзитный счет конвертации валюты",
+            "nullable": true
+          },
+          "transitPartnerCode": {
+            "type": "string",
+            "description": "hy-AM: Գործընկեր | en-US: Partner | ru-RU: Партнер",
+            "nullable": true
+          },
+          "transitAnalytic1": {
+            "type": "string",
+            "description": "hy-AM: Անալիտիկ խումբ 1 | en-US: Analytical dimension 1 | ru-RU: Аналитическая группа 1",
+            "nullable": true
+          },
+          "transitAnalytic2": {
+            "type": "string",
+            "description": "hy-AM: Անալիտիկ խումբ 2 | en-US: Analytical dimension 2 | ru-RU: Аналитическая группа 2",
+            "nullable": true
+          },
+          "incomeAccount": {
+            "type": "string",
+            "description": "hy-AM: Արտարժույթի փոխարկումից օգուտներ | en-US: Gains from conversion | ru-RU: Доходы от конвертации валюты",
+            "nullable": true
+          },
+          "incomePartnerCode": {
+            "type": "string",
+            "description": "hy-AM: Գործընկեր | en-US: Partner | ru-RU: Партнер",
+            "nullable": true
+          },
+          "incomeAnalytic1": {
+            "type": "string",
+            "description": "hy-AM: Անալիտիկ խումբ 1 | en-US: Analytical dimension 1 | ru-RU: Аналитическая группа 1",
+            "nullable": true
+          },
+          "incomeAnalytic2": {
+            "type": "string",
+            "description": "hy-AM: Անալիտիկ խումբ 2 | en-US: Analytical dimension 2 | ru-RU: Аналитическая группа 2",
+            "nullable": true
+          },
+          "expenseAccount": {
+            "type": "string",
+            "description": "hy-AM: Արտարժույթի փոխարկումից վնասներ | en-US: Losses from Conversion | ru-RU: Расходы от конвертации валюты",
+            "nullable": true
+          },
+          "expensePartnerCode": {
+            "type": "string",
+            "description": "hy-AM: Գործընկեր | en-US: Partner | ru-RU: Партнер",
+            "nullable": true
+          },
+          "expenseAnalytic1": {
+            "type": "string",
+            "description": "hy-AM: Անալիտիկ խումբ 1 | en-US: Analytical dimension 1 | ru-RU: Аналитическая группа 1",
+            "nullable": true
+          },
+          "expenseAnalytic2": {
+            "type": "string",
+            "description": "hy-AM: Անալիտիկ խումբ 2 | en-US: Analytical dimension 2 | ru-RU: Аналитическая группа 2",
+            "nullable": true
+          },
+          "roundingDegree": {
+            "type": "integer",
+            "description": "hy-AM: Կլորացման աստիճան | en-US: Rounding degree | ru-RU: Точность округления",
+            "format": "int32",
+            "nullable": true
+          },
+          "previousDayExchangeRate": {
+            "type": "boolean",
+            "description": "hy-AM: Նախորդ օրվա փոխարժեքը | en-US: Previous day exchange rate | ru-RU: Курс валюты предыдущего дня"
+          },
+          "comment": {
+            "type": "string",
+            "description": "hy-AM: Մեկնաբանություն | en-US: Comment | ru-RU: Комментарий",
+            "nullable": true
+          },
+          "amount": {
+            "type": "number",
+            "description": "hy-AM: Գումար դրամով | en-US: Amount in Dram | ru-RU: Сумма в драмах",
+            "format": "double"
           }
         },
         "additionalProperties": false
@@ -16132,6 +16804,41 @@
         },
         "additionalProperties": false
       },
+      "SettlementAccount": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "hy-AM: Հաշվարկային հաշիվ | en-US: Settlement account | ru-RU: Банковский счет",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "hy-AM: Անվանում | en-US: Name | ru-RU: Наименование",
+            "nullable": true
+          },
+          "currency": {
+            "type": "string",
+            "description": "hy-AM: Արժույթ | en-US: Currency | ru-RU: Валюта",
+            "nullable": true
+          },
+          "account": {
+            "type": "string",
+            "description": "hy-AM: Հաշիվ | en-US: Account | ru-RU: Счет",
+            "nullable": true
+          },
+          "nextDocumentNumber": {
+            "type": "string",
+            "description": "hy-AM: Փաստաթղթի հերթական համար | en-US: Next number of document | ru-RU: Порядковый номер документа",
+            "nullable": true
+          },
+          "default": {
+            "type": "boolean",
+            "description": "hy-AM: Հիմնական | en-US: Default | ru-RU: Основной"
+          }
+        },
+        "additionalProperties": false
+      },
       "Storage": {
         "type": "object",
         "properties": {
@@ -17336,6 +18043,9 @@
       "name": "CashOutputOrder"
     },
     {
+      "name": "CurrencyConversion"
+    },
+    {
       "name": "DocumentTransactions"
     },
     {
@@ -17397,6 +18107,9 @@
     },
     {
       "name": "Services"
+    },
+    {
+      "name": "SettlementAccounts"
     },
     {
       "name": "StorageInputOrder"
